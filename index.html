@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أرشيف المحاضرات | قسم تقنيات التجميل والليزر — المرحلة الأولى</title>
+
+  <!-- Google Fonts: IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'Tahoma', 'Arial', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+          },
+          colors: {
+            paper: '#f7f6f2',
+            surface: '#ffffff',
+            hairline: '#e2e0d8',
+            ink: '#1c1f24',
+            muted: '#5b626e',
+            navy: '#1b365d',
+            navyHover: '#244678',
+            darkBg: '#11161f',
+            darkSurface: '#18202c',
+            darkBorder: '#283345',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+      font-feature-settings: "tnum" 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink dark:bg-darkBg dark:text-slate-100 antialiased flex flex-col">
+
+  <!-- Top Academic Accent Rule -->
+  <div class="h-[3px] w-full bg-navy dark:bg-slate-500"></div>
+
+  <!-- Top Header Bar -->
+  <header class="bg-surface dark:bg-darkSurface border-b border-hairline dark:border-darkBorder sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Department -->
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-bold text-ink dark:text-white leading-tight">
+          أرشيف المحاضرات
+        </h1>
+        <p class="text-xs text-muted dark:text-slate-400 mt-0.5">
+          قسم تقنيات التجميل والليزر — المرحلة الأولى
+        </p>
+      </div>
+
+      <!-- Search + Controls -->
+      <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap w-full sm:w-auto">
+        <!-- Search Input -->
+        <div class="relative flex-1 sm:w-64 md:w-72">
+          <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-muted dark:text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.3a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="بحث بالعنوان، التدريسي، أو الرمز..."
+            class="w-full pr-9 pl-7 py-1.5 text-xs sm:text-sm rounded bg-paper/70 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-slate-100 placeholder-muted dark:placeholder-slate-500 focus:outline-none focus:border-navy dark:focus:border-slate-400 transition-colors"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute inset-y-0 left-0 pl-2 flex items-center text-muted hover:text-ink dark:hover:text-white cursor-pointer"
+            aria-label="مسح البحث"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleTheme()"
+          class="px-2.5 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg hover:bg-paper dark:hover:bg-slate-800 text-xs font-medium text-muted hover:text-ink dark:text-slate-300 transition-colors cursor-pointer shrink-0"
+        >
+          الوضع الليلي
+        </button>
+
+        <!-- Discreet Admin Button -->
+        <button
+          id="adminHeaderBtn"
+          type="button"
+          onclick="handleAdminHeaderClick()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg hover:bg-paper dark:hover:bg-slate-800 text-xs font-medium text-muted hover:text-ink dark:text-slate-300 transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="adminHeaderLabel">الإدارة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Toolbar (Hidden until passcode unlocked) -->
+  <div id="adminToolbar" class="hidden bg-[#eeece6] dark:bg-[#151c27] border-b border-hairline dark:border-darkBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs font-semibold text-navy dark:text-slate-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+        <span>وضع الإدارة مفعل</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="openLectureModal()"
+          class="px-3 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-slate-200 dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold transition-colors cursor-pointer"
+        >
+          + إضافة محاضرة جديدة
+        </button>
+
+        <button
+          type="button"
+          onclick="openChangePassModal()"
+          class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkSurface hover:bg-paper dark:hover:bg-slate-800 text-ink dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer"
+        >
+          تغيير الرمز السري
+        </button>
+
+        <button
+          type="button"
+          onclick="exportUpdatedHTML()"
+          class="px-3 py-1.5 rounded border border-emerald-700/30 dark:border-emerald-500/30 bg-[#eef7f4] dark:bg-emerald-950/40 hover:bg-[#e1f1ec] dark:hover:bg-emerald-900/50 text-[#1d5a50] dark:text-emerald-300 text-xs font-semibold transition-colors cursor-pointer"
+        >
+          تصدير ملف محدث (HTML)
+        </button>
+
+        <button
+          type="button"
+          onclick="confirmResetLocalDrafts()"
+          class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkSurface hover:bg-paper dark:hover:bg-slate-800 text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white text-xs font-medium transition-colors cursor-pointer"
+        >
+          تصفير التعديلات المحلية
+        </button>
+
+        <button
+          type="button"
+          onclick="lockAdminMode()"
+          class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkSurface hover:bg-[#fdf2f2] dark:hover:bg-rose-950/40 text-muted hover:text-[#8e2a2a] dark:text-slate-400 dark:hover:text-rose-300 text-xs font-medium transition-colors cursor-pointer"
+        >
+          خروج من الإدارة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject Navigation Bar -->
+  <nav class="bg-surface dark:bg-darkSurface border-b border-hairline dark:border-darkBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div id="subjectTabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-2">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Top Section Bar: Active Subject Info + Segmented Sub-Filter -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 id="activeHeading" class="text-base sm:text-lg font-bold text-ink dark:text-white"></h2>
+          <span id="activeCountBadge" class="text-xs px-2 py-0.5 rounded bg-surface dark:bg-darkSurface border border-hairline dark:border-darkBorder text-muted dark:text-slate-400 tabular-nums"></span>
+        </div>
+        <p id="activeSubheading" class="text-xs text-muted dark:text-slate-400 mt-0.5"></p>
+      </div>
+
+      <!-- Segmented Sub-filter: الكل | نظري | عملي -->
+      <div id="subFilterBar" class="inline-flex items-center p-0.5 rounded bg-surface dark:bg-darkSurface border border-hairline dark:border-darkBorder self-start sm:self-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Lectures Table Surface -->
+    <div class="bg-surface dark:bg-darkSurface border border-hairline dark:border-darkBorder rounded-md overflow-hidden">
+      <div id="lecturesTableContainer" class="overflow-x-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="mt-auto border-t border-hairline dark:border-darkBorder bg-surface dark:bg-darkSurface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted dark:text-slate-500">
+      <span>كلية التقنيات الصحية والطبية — جامعة الفرات الأوسط التقنية</span>
+      <span id="footerSummary" class="tabular-nums"></span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: PASSCODE LOGIN                                                   -->
+  <!-- ======================================================================= -->
+  <div id="passcodeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 dark:bg-black/65">
+    <div class="w-full max-w-xs bg-surface dark:bg-darkSurface border border-hairline dark:border-darkBorder rounded-md shadow-lg overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline dark:border-darkBorder flex items-center justify-between">
+        <h3 class="text-sm font-bold text-ink dark:text-white">دخول الإدارة</h3>
+        <button type="button" onclick="closeModal('passcodeModal')" class="text-muted hover:text-ink dark:hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="submitPasscode(event)" class="p-5 space-y-4">
+        <div>
+          <label for="passcodeInput" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1.5">
+            أدخل رمز الإدارة
+          </label>
+          <input
+            id="passcodeInput"
+            type="password"
+            autocomplete="off"
+            required
+            class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy dark:focus:border-slate-400"
+          />
+          <p id="passcodeError" class="hidden text-xs text-[#8e2a2a] dark:text-rose-400 mt-1.5">
+            الرمز السري غير صحيح.
+          </p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onclick="closeModal('passcodeModal')"
+            class="px-3.5 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs font-medium text-muted hover:text-ink dark:text-slate-300 cursor-pointer"
+          >
+            إلغاء
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-slate-200 dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer"
+          >
+            دخول
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: ADD / EDIT LECTURE                                               -->
+  <!-- ======================================================================= -->
+  <div id="lectureModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 dark:bg-black/65">
+    <div class="w-full max-w-lg bg-surface dark:bg-darkSurface border border-hairline dark:border-darkBorder rounded-md shadow-lg overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-hairline dark:border-darkBorder flex items-center justify-between">
+        <h3 id="lectureModalTitle" class="text-sm font-bold text-ink dark:text-white">إضافة محاضرة جديدة</h3>
+        <button type="button" onclick="closeModal('lectureModal')" class="text-muted hover:text-ink dark:hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="lectureForm" onsubmit="saveLecture(event)" class="p-5 space-y-3.5 overflow-y-auto">
+        <input type="hidden" id="editLecId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="lecSubject" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">المادة الدراسية</label>
+            <select
+              id="lecSubject"
+              required
+              onchange="syncFormSectionState()"
+              class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+            >
+              <option value="bio">الأحياء</option>
+              <option value="chem">الكيمياء العامة</option>
+              <option value="phys">الفيزياء الطبية</option>
+              <option value="term">المصطلحات الطبية</option>
+              <option value="arab">اللغة العربية</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="lecSection" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">القسم</label>
+            <select
+              id="lecSection"
+              required
+              class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy disabled:opacity-60"
+            >
+              <option value="theory">نظري</option>
+              <option value="practical">عملي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="lecCode" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">الرمز / الرقم *</label>
+            <input
+              id="lecCode"
+              type="text"
+              required
+              placeholder="Lec 1 / Lab 1"
+              class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="lecTitle" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">عنوان المحاضرة *</label>
+            <input
+              id="lecTitle"
+              type="text"
+              required
+              placeholder="عنوان المحاضرة بالعربي أو الإنكليزي"
+              class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="lecLecturer" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">اسم التدريسي</label>
+            <input
+              id="lecLecturer"
+              type="text"
+              placeholder="اسم التدريسي"
+              class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+            />
+          </div>
+          <div>
+            <label for="lecFormat" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">الصيغة</label>
+            <select
+              id="lecFormat"
+              class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+            >
+              <option value="PDF">PDF</option>
+              <option value="PPTX">PPTX</option>
+              <option value="DOCX">DOCX</option>
+              <option value="LINK">LINK</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="lecUrl" class="block text-xs font-semibold text-navy dark:text-slate-200 mb-1">
+            رابط الملف (Google Drive) *
+          </label>
+          <input
+            id="lecUrl"
+            type="url"
+            dir="ltr"
+            required
+            placeholder="https://drive.google.com/file/d/..."
+            class="w-full px-3 py-2 text-sm font-mono rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white text-left focus:outline-none focus:border-navy"
+          />
+          <p class="text-[11px] text-muted dark:text-slate-400 mt-1">
+            يتم توليد رابط التحميل المباشر تلقائياً من رابط Google Drive.
+          </p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-hairline dark:border-darkBorder">
+          <button
+            type="button"
+            onclick="closeModal('lectureModal')"
+            class="px-3.5 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs font-medium text-muted hover:text-ink dark:text-slate-300 cursor-pointer"
+          >
+            إلغاء
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-slate-200 dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer"
+          >
+            حفظ المحاضرة
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: CHANGE PASSCODE                                                  -->
+  <!-- ======================================================================= -->
+  <div id="changePassModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 dark:bg-black/65">
+    <div class="w-full max-w-sm bg-surface dark:bg-darkSurface border border-hairline dark:border-darkBorder rounded-md shadow-lg overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline dark:border-darkBorder flex items-center justify-between">
+        <h3 class="text-sm font-bold text-ink dark:text-white">تغيير الرمز السري</h3>
+        <button type="button" onclick="closeModal('changePassModal')" class="text-muted hover:text-ink dark:hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="changePassForm" onsubmit="saveNewPasscode(event)" class="p-5 space-y-3.5">
+        <div>
+          <label for="currPassInput" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">الرمز الحالي</label>
+          <input
+            id="currPassInput"
+            type="password"
+            required
+            class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+          />
+        </div>
+        <div>
+          <label for="newPassInput" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">الرمز الجديد (4 أحرف/أرقام على الأقل)</label>
+          <input
+            id="newPassInput"
+            type="password"
+            minlength="4"
+            required
+            class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+          />
+        </div>
+        <div>
+          <label for="confPassInput" class="block text-xs font-medium text-muted dark:text-slate-300 mb-1">تأكيد الرمز الجديد</label>
+          <input
+            id="confPassInput"
+            type="password"
+            minlength="4"
+            required
+            class="w-full px-3 py-2 text-sm rounded bg-paper/60 dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-white focus:outline-none focus:border-navy"
+          />
+        </div>
+        <p id="changePassError" class="hidden text-xs text-[#8e2a2a] dark:text-rose-400"></p>
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-hairline dark:border-darkBorder">
+          <button
+            type="button"
+            onclick="closeModal('changePassModal')"
+            class="px-3.5 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs font-medium text-muted hover:text-ink dark:text-slate-300 cursor-pointer"
+          >
+            إلغاء
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-slate-200 dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer"
+          >
+            حفظ الرمز
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: CONFIRMATION DIALOG                                              -->
+  <!-- ======================================================================= -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 dark:bg-black/65">
+    <div class="w-full max-w-xs bg-surface dark:bg-darkSurface border border-hairline dark:border-darkBorder rounded-md shadow-lg p-5">
+      <h3 id="confirmTitle" class="text-sm font-bold text-ink dark:text-white">تأكيد الإجراء</h3>
+      <p id="confirmMessage" class="text-xs text-muted dark:text-slate-300 mt-1.5 leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          onclick="closeModal('confirmModal')"
+          class="px-3.5 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs font-medium text-muted hover:text-ink dark:text-slate-300 cursor-pointer"
+        >
+          إلغاء
+        </button>
+        <button
+          id="confirmProceedBtn"
+          type="button"
+          class="px-4 py-1.5 rounded bg-[#8e2a2a] hover:bg-[#732121] text-white text-xs font-semibold cursor-pointer"
+        >
+          تأكيد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded bg-ink dark:bg-slate-100 text-white dark:text-ink text-xs font-medium shadow-md max-w-[90%] text-center"></div>
+
+  <!-- ======================================================================= -->
+  <!-- EMBEDDED ARCHIVE DATA (Updated cleanly on HTML export)                  -->
+  <!-- ======================================================================= -->
+  <script id="archive-data" type="application/json">
+{
+  "version": "2026-12-15-final-v1",
+  "passHash": "",
+  "lectures": [
+    {
+      "id": "bio-t-1",
+      "subject": "bio",
+      "section": "theory",
+      "code": "Lec 1+2",
+      "title": "Biology Basics, Cell Theory & Branches of Biology",
+      "lecturer": "م. أنعام مهدي، م.د منتظر رياض لفتة",
+      "format": "DOCX",
+      "url": "https://drive.google.com/file/d/1eVE2znoMvADGYA5QTKVFiCbdU6Zzsyyg/view?usp=drivesdk"
+    },
+    {
+      "id": "bio-t-2",
+      "subject": "bio",
+      "section": "theory",
+      "code": "Lec 2 (تكملة)",
+      "title": "Characteristics of Living Things & Taxonomy (تكملة المحاضرة الثانية)",
+      "lecturer": "د. منتظر رياض لفتة",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/14_1suV3o1IGmC1TJCfaSiz_7GD-NsX42/view?usp=drivesdk"
+    },
+    {
+      "id": "bio-p-1",
+      "subject": "bio",
+      "section": "practical",
+      "code": "Lab 1",
+      "title": "The Microscope (المجهر وأنواعه وأجزاؤه)",
+      "lecturer": "M.Sc. Sabreen Ghazi",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1xK0NTgow6ygMbaEf0loEM4CuMQ3elgpu/view?usp=drivesdk"
+    },
+    {
+      "id": "bio-p-2",
+      "subject": "bio",
+      "section": "practical",
+      "code": "Lab 2",
+      "title": "The Cell (الخلية ومكوناتها — مع الأشكال)",
+      "lecturer": "M.Sc. Sabreen Ghazi Almummar",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1DAgC6UTaW_80dPkzsq_ik0MijHB6Ukvj/view?usp=drivesdk"
+    },
+    {
+      "id": "bio-p-3",
+      "subject": "bio",
+      "section": "practical",
+      "code": "Lab 3",
+      "title": "Transport Across Cell Membrane (النقل عبر غشاء الخلية)",
+      "lecturer": "M.Sc. Sabreen Ghazi Almummar",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1_KXGySjHU9GPi5HZf6ttmiKJsmd_70iH/view?usp=drivesdk"
+    },
+    {
+      "id": "bio-p-4",
+      "subject": "bio",
+      "section": "practical",
+      "code": "Lab 4",
+      "title": "Capillary and Venous Blood Sampling (سحب الدم الشعري والوريدي — فسلجة عملي)",
+      "lecturer": "M.Sc. Zaid Hasan Ali",
+      "format": "PPTX",
+      "url": "https://drive.google.com/file/d/1fs_17X-oIG3mF2Eq4t1qqEDWa_tXWaUU/view?usp=drivesdk"
+    },
+    {
+      "id": "chem-t-1",
+      "subject": "chem",
+      "section": "theory",
+      "code": "Lec 1",
+      "title": "Scope of Biochemistry in Health and Disease",
+      "lecturer": "Ammar K. Madlool",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1Y7jJDzVjvt97GKdqGCNKWaGQrH_AXjP3/view?usp=drivesdk"
+    },
+    {
+      "id": "chem-t-2",
+      "subject": "chem",
+      "section": "theory",
+      "code": "Lec 2",
+      "title": "Preparation of Solutions & Their Concentrations",
+      "lecturer": "Ammar K. Madlool",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1n_KJ34tSYoSQKOX1j2MRwP7nCQeU6sA5/view?usp=drivesdk"
+    },
+    {
+      "id": "chem-t-3",
+      "subject": "chem",
+      "section": "theory",
+      "code": "Lec 3",
+      "title": "States of Matter & Gases (الغازات وقوانينها)",
+      "lecturer": "Ammar K. Madlool",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1sagpzxdS_9OJQigD0FKShLApYMKvyWcz/view?usp=drivesdk"
+    },
+    {
+      "id": "chem-t-4",
+      "subject": "chem",
+      "section": "theory",
+      "code": "Lec 4",
+      "title": "Radioactivity, Radioactive Isotopes & pH Concept",
+      "lecturer": "Ammar K. Madlool",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/147V9bvaeUlGq4tmj0kXw586OescM3t-Y/view?usp=drivesdk"
+    },
+    {
+      "id": "chem-p-1",
+      "subject": "chem",
+      "section": "practical",
+      "code": "Lab 1",
+      "title": "Laboratory Safety & Equipment (السلامة والأدوات المختبرية)",
+      "lecturer": "M.Sc. Zaid Hasan Ali",
+      "format": "PPTX",
+      "url": "https://drive.google.com/file/d/1W7rP6UfL0SYFoT6ovmgA140CltS9v0Kp/view?usp=drivesdk"
+    },
+    {
+      "id": "chem-p-2",
+      "subject": "chem",
+      "section": "practical",
+      "code": "Lab 2",
+      "title": "Preparation of Solutions (تحضير المحاليل وحساباتها)",
+      "lecturer": "M.Sc. Zaid Hasan Ali & M.Sc. Fatima Hamza Mohammed",
+      "format": "PPTX",
+      "url": "https://drive.google.com/file/d/19b9pwj0JMJHYKZH3D3Od4_oIkhPd2Ci4/view?usp=drivesdk"
+    },
+    {
+      "id": "phys-t-1",
+      "subject": "phys",
+      "section": "theory",
+      "code": "Lec 1",
+      "title": "Physics of the Skeleton — Part 1 (فيزياء الهيكل العظمي 1)",
+      "lecturer": "Dr. Thulfiqar Nadhim",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1rdcLNuZgqRfzdniUbIZ5Xhw1XUHOVoO-/view?usp=drivesdk"
+    },
+    {
+      "id": "phys-t-2",
+      "subject": "phys",
+      "section": "theory",
+      "code": "Lec 2",
+      "title": "Physics of the Skeleton — Part 2 (فيزياء الهيكل العظمي 2)",
+      "lecturer": "Dr. Thulfiqar Nadhim",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/15k6ePndxla-Iw_lNH87lAXIpk7TT3gNR/view?usp=drivesdk"
+    },
+    {
+      "id": "phys-p-1",
+      "subject": "phys",
+      "section": "practical",
+      "code": "Lab 1",
+      "title": "Force on and in the Body (القوى داخل وعلى الجسم)",
+      "lecturer": "M.Sc. Haider Nomas",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1YI6l51FaOucAGQ_I2UU1RkgdVjZcXFfr/view?usp=drivesdk"
+    },
+    {
+      "id": "phys-p-2",
+      "subject": "phys",
+      "section": "practical",
+      "code": "Lab 2",
+      "title": "Blood Pressure (ضغط الدم وقياسه)",
+      "lecturer": "M.Sc. Haider Nomas",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1MPA0P5_kRnUTEsRCYPMSQph2T2ZBkitR/view?usp=drivesdk"
+    },
+    {
+      "id": "term-t-1",
+      "subject": "term",
+      "section": "theory",
+      "code": "Lec 1",
+      "title": "Medical Terminology 1 — Roots, Prefixes, Suffixes & Anatomical Planes",
+      "lecturer": "Dr. Fahad Abo-Ghneim",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/11ciqH4PBNuxaHjYGb_932LC6eqhZJCT7/view?usp=drivesdk"
+    },
+    {
+      "id": "term-t-2",
+      "subject": "term",
+      "section": "theory",
+      "code": "Lec 2",
+      "title": "Medical Terminology 2 — The Integumentary System & Dermatology",
+      "lecturer": "Dr. Fahad Abo-Ghneim",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1I4yxa8ZPZJlPfFWAjlaYtsicMJM0TOrw/view?usp=drivesdk"
+    },
+    {
+      "id": "arab-t-1",
+      "subject": "arab",
+      "section": "theory",
+      "code": "Lec 1",
+      "title": "اللغة العربية: مفهومها، وظائفها، عناصرها وخصائصها",
+      "lecturer": "م.م حسن علي حسن",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1-jm7dM1jgksQaopw7Gs4lHFHoVR9yx83/view?usp=drivesdk"
+    },
+    {
+      "id": "arab-t-2",
+      "subject": "arab",
+      "section": "theory",
+      "code": "Lec 2",
+      "title": "الأخطاء في اللغة العربية: مفهومها، أسبابها وأقسامها",
+      "lecturer": "كلية التقنيات الصحية والطبية — الكوفة",
+      "format": "PDF",
+      "url": "https://drive.google.com/file/d/1LffdWmgtFGesQUl2l1AUB4_zuJ8RrdF3/view?usp=drivesdk"
+    }
+  ]
+}
+  </script>
+
+  <script>
+    // =========================================================================
+    // 1. PURE-JS FIPS 180-4 SHA-256 (Works on https://, http://, and file://)
+    // =========================================================================
+    function sha256(str) {
+      const ascii = unescape(encodeURIComponent(str));
+      const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+      const maxWord = Math.pow(2, 32);
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+
+      let hash = sha256.h || [];
+      let k = sha256.k || [];
+      let primeCounter = k.length;
+      const isComposite = {};
+
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      sha256.h = hash.slice(0);
+      sha256.k = k.slice(0);
+
+      let padded = ascii + '\x80';
+      while ((padded.length % 64) - 56) padded += '\x00';
+      for (let i = 0; i < padded.length; i++) {
+        const j = padded.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      let currentHash = hash.slice(0, 8);
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = currentHash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15];
+          const w2 = w[i - 2];
+          const a = currentHash[0];
+          const e = currentHash[4];
+          const temp1 =
+            currentHash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & currentHash[5]) ^ (~e & currentHash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & currentHash[1]) ^ (a & currentHash[2]) ^ (currentHash[1] & currentHash[2]));
+
+          currentHash = [(temp1 + temp2) | 0].concat(currentHash);
+          currentHash[4] = (currentHash[4] + temp1) | 0;
+          currentHash.pop();
+        }
+        for (let i = 0; i < 8; i++) currentHash[i] = (currentHash[i] + oldHash[i]) | 0;
+      }
+
+      let result = '';
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (currentHash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    // =========================================================================
+    // 2. SUBJECTS METADATA & STATE
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'all', name: 'جميع المواد', hasPractical: true },
+      { id: 'bio', name: 'الأحياء', hasPractical: true },
+      { id: 'chem', name: 'الكيمياء العامة', hasPractical: true },
+      { id: 'phys', name: 'الفيزياء الطبية', hasPractical: true },
+      { id: 'term', name: 'المصطلحات الطبية', hasPractical: false },
+      { id: 'arab', name: 'اللغة العربية', hasPractical: false },
+    ];
+
+    // Fallback seed bytes used only when passHash is empty in embedded data
+    const INITIAL_KEY_BYTES = [55, 55, 52, 52];
+    const THEME_KEY = 'atu_cosmetology_theme';
+
+    let embeddedArchive = { version: 'v1', passHash: '', lectures: [] };
+    let state = {
+      lectures: [],
+      passHash: '',
+      activeSubject: 'all',
+      activeSection: 'all',
+      searchQuery: '',
+      isAdmin: false,
+    };
+
+    let pendingConfirmAction = null;
+    let toastTimer = null;
+
+    function getDraftStorageKey() {
+      return 'atu_cosmetology_draft_' + (embeddedArchive.version || 'v1');
+    }
+
+    function loadData() {
+      try {
+        const el = document.getElementById('archive-data');
+        embeddedArchive = JSON.parse(el.textContent);
+      } catch (e) {
+        console.error('Failed to parse embedded archive data:', e);
+        embeddedArchive = { version: 'v1', passHash: '', lectures: [] };
+      }
+
+      // Compute default hash if passHash is not yet customized
+      const defaultHash = embeddedArchive.passHash || sha256(String.fromCharCode(...INITIAL_KEY_BYTES));
+
+      try {
+        const draftRaw = localStorage.getItem(getDraftStorageKey());
+        if (draftRaw) {
+          const draft = JSON.parse(draftRaw);
+          if (draft && Array.isArray(draft.lectures)) {
+            state.lectures = draft.lectures;
+            state.passHash = draft.passHash || defaultHash;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      state.lectures = JSON.parse(JSON.stringify(embeddedArchive.lectures || []));
+      state.passHash = defaultHash;
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(
+          getDraftStorageKey(),
+          JSON.stringify({
+            passHash: state.passHash,
+            lectures: state.lectures,
+          })
+        );
+      } catch (e) {
+        console.error('Failed to save local draft:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPERS (Google Drive Download Extractor, Escaping, Toasts)
+    // =========================================================================
+    function esc(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getSubjectMeta(id) {
+      return SUBJECTS.find((s) => s.id === id) || SUBJECTS[0];
+    }
+
+    function getDirectDownloadUrl(url) {
+      if (!url) return '';
+      const trimmed = url.trim();
+      // Match /file/d/FILE_ID/ or ?id=FILE_ID
+      const dMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (dMatch && dMatch[1]) {
+        return `https://drive.google.com/uc?export=download&id=${dMatch[1]}`;
+      }
+      const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1]) {
+        return `https://drive.google.com/uc?export=download&id=${idMatch[1]}`;
+      }
+      return trimmed;
+    }
+
+    function getFormatStyle(fmt) {
+      const f = (fmt || 'PDF').toUpperCase();
+      if (f === 'PDF') {
+        return 'bg-[#fdf2f2] text-[#8e2a2a] border-[#f2d4d4] dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900/50';
+      }
+      if (f === 'PPTX') {
+        return 'bg-[#fef6ec] text-[#8a4b14] border-[#f5dfc2] dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/50';
+      }
+      if (f === 'DOCX') {
+        return 'bg-[#eef4fb] text-[#1b365d] border-[#cfe0f3] dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900/50';
+      }
+      return 'bg-paper text-muted border-hairline dark:bg-darkBg dark:text-slate-300 dark:border-darkBorder';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 4. THEME TOGGLE
+    // =========================================================================
+    function initTheme() {
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+      syncThemeButton();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+      syncThemeButton();
+    }
+
+    function syncThemeButton() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('themeToggleBtn').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    // =========================================================================
+    // 5. RENDERING
+    // =========================================================================
+    function renderAll() {
+      renderAdminUI();
+      renderSubjectTabs();
+      renderSubFilter();
+      renderTable();
+      document.getElementById('footerSummary').textContent = `إجمالي المحاضرات: ${state.lectures.length}`;
+    }
+
+    function renderAdminUI() {
+      const toolbar = document.getElementById('adminToolbar');
+      const headerLabel = document.getElementById('adminHeaderLabel');
+      const headerBtn = document.getElementById('adminHeaderBtn');
+
+      if (state.isAdmin) {
+        toolbar.classList.remove('hidden');
+        headerLabel.textContent = 'الإدارة (مفتوح)';
+        headerBtn.classList.add('border-navy', 'text-navy', 'dark:border-slate-400', 'dark:text-white');
+      } else {
+        toolbar.classList.add('hidden');
+        headerLabel.textContent = 'الإدارة';
+        headerBtn.classList.remove('border-navy', 'text-navy', 'dark:border-slate-400', 'dark:text-white');
+      }
+    }
+
+    function renderSubjectTabs() {
+      const container = document.getElementById('subjectTabs');
+      container.innerHTML = SUBJECTS.map((subj) => {
+        const count =
+          subj.id === 'all'
+            ? state.lectures.length
+            : state.lectures.filter((l) => l.subject === subj.id).length;
+        const active = state.activeSubject === subj.id;
+        return `
+          <button
+            type="button"
+            onclick="selectSubject('${subj.id}')"
+            class="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded text-xs sm:text-sm transition-colors cursor-pointer ${
+              active
+                ? 'bg-navy text-white dark:bg-slate-200 dark:text-darkBg font-semibold'
+                : 'text-ink dark:text-slate-300 hover:bg-paper dark:hover:bg-darkBg font-medium'
+            }"
+          >
+            <span>${esc(subj.name)}</span>
+            <span class="text-[11px] tabular-nums px-1.5 py-0.5 rounded ${
+              active
+                ? 'bg-white/15 text-white dark:bg-darkBg/15 dark:text-darkBg'
+                : 'bg-paper dark:bg-darkBg text-muted dark:text-slate-400'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSubFilter() {
+      const bar = document.getElementById('subFilterBar');
+      const subj = getSubjectMeta(state.activeSubject);
+
+      if (!subj.hasPractical) {
+        state.activeSection = 'all';
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const options = [
+        { key: 'all', label: 'الكل' },
+        { key: 'theory', label: 'نظري' },
+        { key: 'practical', label: 'عملي' },
+      ];
+
+      bar.innerHTML = options
+        .map((opt) => {
+          const active = state.activeSection === opt.key;
+          return `
+            <button
+              type="button"
+              onclick="selectSection('${opt.key}')"
+              class="px-3 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
+                active
+                  ? 'bg-navy text-white dark:bg-slate-200 dark:text-darkBg'
+                  : 'text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white'
+              }"
+            >
+              ${opt.label}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function getFilteredLectures() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.lectures.filter((lec) => {
+        if (state.activeSubject !== 'all' && lec.subject !== state.activeSubject) return false;
+        if (state.activeSection !== 'all' && lec.section !== state.activeSection) return false;
+        if (q) {
+          const subj = getSubjectMeta(lec.subject);
+          const text = [lec.code, lec.title, lec.lecturer, lec.format, subj.name]
+            .join(' ')
+            .toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const subj = getSubjectMeta(state.activeSubject);
+      const filtered = getFilteredLectures();
+
+      const heading = document.getElementById('activeHeading');
+      const subheading = document.getElementById('activeSubheading');
+      const countBadge = document.getElementById('activeCountBadge');
+
+      if (state.searchQuery.trim()) {
+        heading.textContent = `نتائج البحث: "${state.searchQuery.trim()}"`;
+        subheading.textContent = state.activeSubject === 'all' ? 'في جميع المواد' : `في مادة ${subj.name}`;
+      } else {
+        heading.textContent = subj.name;
+        subheading.textContent = subj.hasPractical ? 'محاضرات القسم النظري والعملي' : 'محاضرات القسم النظري';
+      }
+      countBadge.textContent = `${filtered.length} محاضرة`;
+
+      const container = document.getElementById('lecturesTableContainer');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 px-6 text-center">
+            <p class="text-sm font-medium text-ink dark:text-slate-200">لا توجد محاضرات مطابقة للعرض الحالي.</p>
+            <p class="text-xs text-muted dark:text-slate-400 mt-1">جرّب تغيير الفلتر أو مسح عبارة البحث.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const desktopTable = `
+        <table class="hidden md:table w-full text-right border-collapse">
+          <thead>
+            <tr class="border-b border-hairline dark:border-darkBorder bg-paper/70 dark:bg-darkBg/60 text-[11px] font-semibold text-muted dark:text-slate-400">
+              <th class="py-2.5 pr-5 pl-3 w-28">الرمز / الرقم</th>
+              <th class="py-2.5 px-3">عنوان المحاضرة</th>
+              <th class="py-2.5 px-3 w-44">المادة والقسم</th>
+              <th class="py-2.5 px-3 w-24">الصيغة</th>
+              <th class="py-2.5 pl-5 pr-3 w-40 text-left">الإجراءات</th>
+              ${state.isAdmin ? '<th class="py-2.5 pl-5 pr-2 w-28 text-left">إدارة</th>' : ''}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline dark:divide-darkBorder text-sm">
+            ${filtered.map(renderDesktopRow).join('')}
+          </tbody>
+        </table>
+      `;
+
+      const mobileRows = `
+        <div class="md:hidden divide-y divide-hairline dark:divide-darkBorder">
+          ${filtered.map(renderMobileRow).join('')}
+        </div>
+      `;
+
+      container.innerHTML = desktopTable + mobileRows;
+    }
+
+    function renderDesktopRow(lec) {
+      const subj = getSubjectMeta(lec.subject);
+      const isPractical = lec.section === 'practical';
+      const secLabel = isPractical ? 'عملي' : 'نظري';
+      const secStyle = isPractical
+        ? 'bg-[#fef6ec] text-[#8a4b14] border-[#f5dfc2] dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/40'
+        : 'bg-paper text-navy border-hairline dark:bg-darkBg dark:text-slate-300 dark:border-darkBorder';
+      const downloadUrl = getDirectDownloadUrl(lec.url);
+
+      return `
+        <tr class="hover:bg-paper/45 dark:hover:bg-darkBg/40 transition-colors">
+          <td class="py-3.5 pr-5 pl-3 align-top">
+            <span class="font-semibold text-xs text-ink dark:text-white tabular-nums">${esc(lec.code)}</span>
+          </td>
+          <td class="py-3.5 px-3 align-top">
+            <div class="font-semibold text-ink dark:text-white leading-snug">${esc(lec.title)}</div>
+            <div class="text-xs text-muted dark:text-slate-400 mt-1">${esc(lec.lecturer || '—')}</div>
+          </td>
+          <td class="py-3.5 px-3 align-top">
+            <div class="text-xs font-medium text-ink dark:text-slate-200">${esc(subj.name)}</div>
+            <span class="inline-block mt-1 text-[10px] font-medium px-1.5 py-0.5 rounded border ${secStyle}">${secLabel}</span>
+          </td>
+          <td class="py-3.5 px-3 align-top">
+            <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 rounded border ${getFormatStyle(lec.format)}">
+              ${esc(lec.format || 'PDF')}
+            </span>
+          </td>
+          <td class="py-3.5 pl-5 pr-3 align-top text-left">
+            <div class="flex items-center justify-end gap-1.5">
+              <a
+                href="${esc(lec.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded bg-navy hover:bg-navyHover dark:bg-slate-200 dark:hover:bg-white text-white dark:text-darkBg text-xs font-medium transition-colors"
+              >
+                عرض
+              </a>
+              <a
+                href="${esc(downloadUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg hover:bg-paper dark:hover:bg-slate-800 text-ink dark:text-slate-200 text-xs font-medium transition-colors"
+              >
+                تحميل
+              </a>
+            </div>
+          </td>
+          ${
+            state.isAdmin
+              ? `
+                <td class="py-3.5 pl-5 pr-2 align-top text-left">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <button
+                      type="button"
+                      onclick="openLectureModal('${lec.id}')"
+                      class="px-2 py-1 rounded border border-hairline dark:border-darkBorder text-xs text-ink dark:text-slate-200 hover:bg-paper dark:hover:bg-slate-800 cursor-pointer"
+                    >
+                      تعديل
+                    </button>
+                    <button
+                      type="button"
+                      onclick="confirmDeleteLecture('${lec.id}')"
+                      class="px-2 py-1 rounded border border-hairline dark:border-darkBorder text-xs text-[#8e2a2a] dark:text-rose-400 hover:bg-[#fdf2f2] dark:hover:bg-rose-950/40 cursor-pointer"
+                    >
+                      حذف
+                    </button>
+                  </div>
+                </td>
+              `
+              : ''
+          }
+        </tr>
+      `;
+    }
+
+    function renderMobileRow(lec) {
+      const subj = getSubjectMeta(lec.subject);
+      const isPractical = lec.section === 'practical';
+      const secLabel = isPractical ? 'عملي' : 'نظري';
+      const secStyle = isPractical
+        ? 'bg-[#fef6ec] text-[#8a4b14] border-[#f5dfc2] dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/40'
+        : 'bg-paper text-navy border-hairline dark:bg-darkBg dark:text-slate-300 dark:border-darkBorder';
+      const downloadUrl = getDirectDownloadUrl(lec.url);
+
+      return `
+        <div class="p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold text-ink dark:text-white tabular-nums">${esc(lec.code)}</span>
+              <span class="text-[11px] text-muted dark:text-slate-400">· ${esc(subj.name)}</span>
+              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border ${secStyle}">${secLabel}</span>
+            </div>
+            <span class="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border ${getFormatStyle(lec.format)}">
+              ${esc(lec.format || 'PDF')}
+            </span>
+          </div>
+
+          <div>
+            <div class="text-sm font-semibold text-ink dark:text-white leading-snug">${esc(lec.title)}</div>
+            <div class="text-xs text-muted dark:text-slate-400 mt-1">${esc(lec.lecturer || '—')}</div>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <a
+                href="${esc(lec.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded bg-navy text-white dark:bg-slate-200 dark:text-darkBg text-xs font-medium"
+              >
+                عرض
+              </a>
+              <a
+                href="${esc(downloadUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg text-ink dark:text-slate-200 text-xs font-medium"
+              >
+                تحميل
+              </a>
+            </div>
+            ${
+              state.isAdmin
+                ? `
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onclick="openLectureModal('${lec.id}')"
+                      class="px-2.5 py-1 rounded border border-hairline dark:border-darkBorder text-xs text-ink dark:text-slate-200 cursor-pointer"
+                    >
+                      تعديل
+                    </button>
+                    <button
+                      type="button"
+                      onclick="confirmDeleteLecture('${lec.id}')"
+                      class="px-2.5 py-1 rounded border border-hairline dark:border-darkBorder text-xs text-[#8e2a2a] dark:text-rose-400 cursor-pointer"
+                    >
+                      حذف
+                    </button>
+                  </div>
+                `
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. INTERACTIONS (Tabs, Filter, Search)
+    // =========================================================================
+    function selectSubject(id) {
+      state.activeSubject = id;
+      state.activeSection = 'all';
+      renderAll();
+    }
+
+    function selectSection(sec) {
+      state.activeSection = sec;
+      renderSubFilter();
+      renderTable();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim().length === 0);
+      renderTable();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+
+    // =========================================================================
+    // 7. ADMIN AUTH & PASSCODE MANAGEMENT
+    // =========================================================================
+    function handleAdminHeaderClick() {
+      if (state.isAdmin) {
+        lockAdminMode();
+      } else {
+        document.getElementById('passcodeInput').value = '';
+        document.getElementById('passcodeError').classList.add('hidden');
+        document.getElementById('passcodeModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('passcodeInput').focus(), 40);
+      }
+    }
+
+    function submitPasscode(e) {
+      e.preventDefault();
+      const input = document.getElementById('passcodeInput').value;
+      if (sha256(input) === state.passHash) {
+        state.isAdmin = true;
+        closeModal('passcodeModal');
+        renderAll();
+        showToast('تم فتح وضع الإدارة');
+      } else {
+        document.getElementById('passcodeError').classList.remove('hidden');
+        document.getElementById('passcodeInput').select();
+      }
+    }
+
+    function lockAdminMode() {
+      state.isAdmin = false;
+      renderAll();
+      showToast('تم الخروج من وضع الإدارة');
+    }
+
+    function openChangePassModal() {
+      document.getElementById('changePassForm').reset();
+      document.getElementById('changePassError').classList.add('hidden');
+      document.getElementById('changePassModal').classList.remove('hidden');
+    }
+
+    function saveNewPasscode(e) {
+      e.preventDefault();
+      const curr = document.getElementById('currPassInput').value;
+      const next = document.getElementById('newPassInput').value;
+      const conf = document.getElementById('confPassInput').value;
+      const errEl = document.getElementById('changePassError');
+
+      if (sha256(curr) !== state.passHash) {
+        errEl.textContent = 'الرمز الحالي غير صحيح.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (next.length < 4) {
+        errEl.textContent = 'الرمز الجديد يجب أن يكون 4 أحرف أو أرقام على الأقل.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (next !== conf) {
+        errEl.textContent = 'الرمز الجديد وتأكيده غير متطابقين.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.passHash = sha256(next);
+      saveDraft();
+      closeModal('changePassModal');
+      showToast('تم تغيير الرمز السري بنجاح — اضغط تصدير لحفظه في النسخة النهائية');
+    }
+
+    // =========================================================================
+    // 8. LECTURE CRUD & LOCAL DRAFTS RESET
+    // =========================================================================
+    function syncFormSectionState(preferredSection) {
+      const subjId = document.getElementById('lecSubject').value;
+      const subj = getSubjectMeta(subjId);
+      const secSelect = document.getElementById('lecSection');
+
+      if (!subj.hasPractical) {
+        secSelect.value = 'theory';
+        secSelect.disabled = true;
+      } else {
+        secSelect.disabled = false;
+        if (preferredSection) secSelect.value = preferredSection;
+      }
+    }
+
+    function openLectureModal(lectureId = null) {
+      document.getElementById('lectureForm').reset();
+      const titleEl = document.getElementById('lectureModalTitle');
+
+      if (lectureId) {
+        const lec = state.lectures.find((l) => l.id === lectureId);
+        if (!lec) return;
+        titleEl.textContent = 'تعديل المحاضرة';
+        document.getElementById('editLecId').value = lec.id;
+        document.getElementById('lecSubject').value = lec.subject;
+        syncFormSectionState(lec.section);
+        document.getElementById('lecCode').value = lec.code || '';
+        document.getElementById('lecTitle').value = lec.title || '';
+        document.getElementById('lecLecturer').value = lec.lecturer || '';
+        document.getElementById('lecFormat').value = lec.format || 'PDF';
+        document.getElementById('lecUrl').value = lec.url || '';
+      } else {
+        titleEl.textContent = 'إضافة محاضرة جديدة';
+        document.getElementById('editLecId').value = '';
+        const defaultSubj = state.activeSubject !== 'all' ? state.activeSubject : 'bio';
+        document.getElementById('lecSubject').value = defaultSubj;
+        syncFormSectionState(state.activeSection === 'practical' ? 'practical' : 'theory');
+      }
+
+      document.getElementById('lectureModal').classList.remove('hidden');
+    }
+
+    function saveLecture(e) {
+      e.preventDefault();
+      const id = document.getElementById('editLecId').value;
+      const subject = document.getElementById('lecSubject').value;
+      const subjMeta = getSubjectMeta(subject);
+      const section = subjMeta.hasPractical ? document.getElementById('lecSection').value : 'theory';
+
+      const record = {
+        id: id || 'lec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        subject,
+        section,
+        code: document.getElementById('lecCode').value.trim(),
+        title: document.getElementById('lecTitle').value.trim(),
+        lecturer: document.getElementById('lecLecturer').value.trim(),
+        format: document.getElementById('lecFormat').value,
+        url: document.getElementById('lecUrl').value.trim(),
+      };
+
+      if (id) {
+        const idx = state.lectures.findIndex((l) => l.id === id);
+        if (idx !== -1) state.lectures[idx] = record;
+        showToast('تم تحديث المحاضرة');
+      } else {
+        state.lectures.push(record);
+        showToast('تمت إضافة المحاضرة الجديدة');
+      }
+
+      saveDraft();
+      closeModal('lectureModal');
+      renderAll();
+    }
+
+    function confirmDeleteLecture(id) {
+      const lec = state.lectures.find((l) => l.id === id);
+      if (!lec) return;
+      openConfirmModal(
+        'حذف المحاضرة',
+        `هل أنت متأكد من حذف "${lec.title}" من الأرشيف؟`,
+        () => {
+          state.lectures = state.lectures.filter((l) => l.id !== id);
+          saveDraft();
+          renderAll();
+          showToast('تم حذف المحاضرة');
+        }
+      );
+    }
+
+    function confirmResetLocalDrafts() {
+      openConfirmModal(
+        'تصفير التعديلات المحلية',
+        'سيتم مسح التعديلات المحفوظة محلياً في هذا المتصفح والعودة إلى النسخة المدمجة في الملف. هل تريد المتابعة؟',
+        () => {
+          localStorage.removeItem(getDraftStorageKey());
+          loadData();
+          renderAll();
+          showToast('تم تصفير التعديلات المحلية');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 9. SELF-CONTAINED HTML EXPORT FOR STUDENTS
+    // =========================================================================
+    function exportUpdatedHTML() {
+      try {
+        const cloned = document.documentElement.cloneNode(true);
+        cloned.classList.remove('dark');
+
+        // Hide all modals, admin toolbar, toast, and clear search
+        [
+          'adminToolbar',
+          'passcodeModal',
+          'lectureModal',
+          'changePassModal',
+          'confirmModal',
+          'toastBox',
+          'clearSearchBtn',
+        ].forEach((id) => {
+          const el = cloned.querySelector('#' + id);
+          if (el) el.classList.add('hidden');
+        });
+
+        const searchEl = cloned.querySelector('#searchInput');
+        if (searchEl) searchEl.setAttribute('value', '');
+
+        const adminLabel = cloned.querySelector('#adminHeaderLabel');
+        if (adminLabel) adminLabel.textContent = 'الإدارة';
+
+        const adminBtn = cloned.querySelector('#adminHeaderBtn');
+        if (adminBtn) {
+          adminBtn.classList.remove('border-navy', 'text-navy', 'dark:border-slate-400', 'dark:text-white');
+        }
+
+        // Update embedded JSON block with new version, passHash, and lectures
+        const newVersion = new Date().toISOString().slice(0, 19).replace('T', '-');
+        const exportPayload = {
+          version: newVersion,
+          passHash: state.passHash,
+          lectures: state.lectures,
+        };
+
+        const dataScript = cloned.querySelector('#archive-data');
+        if (dataScript) {
+          dataScript.textContent = '\n' + JSON.stringify(exportPayload, null, 2).replace(/<\/script>/gi, '<\\/script>') + '\n';
+        }
+
+        const htmlString = '<!DOCTYPE html>\n' + cloned.outerHTML;
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('تم تصدير ملف index.html المحدث وجاهز للمشاركة مع الطلاب');
+      } catch (err) {
+        console.error('Export failed:', err);
+        showToast('تعذر تصدير الملف');
+      }
+    }
+
+    // =========================================================================
+    // 10. MODAL UTILITIES & BOOTSTRAP
+    // =========================================================================
+    function openConfirmModal(title, message, onProceed) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmAction = onProceed;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (id === 'confirmModal') pendingConfirmAction = null;
+    }
+
+    document.getElementById('confirmProceedBtn').addEventListener('click', () => {
+      if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+      closeModal('confirmModal');
+    });
+
+    ['passcodeModal', 'lectureModal', 'changePassModal', 'confirmModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadData();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
