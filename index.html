@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أرشيف المحاضرات | قسم تقنيات التجميل والليزر — المرحلة الأولى</title>
+  <title>أرشيف المحاضرات — قسم تقنيات التجميل والليزر (المرحلة الأولى)</title>
 
-  <!-- Google Fonts: IBM Plex Sans Arabic & Cairo -->
+  <!-- Google Fonts: IBM Plex Sans Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,22 +18,22 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"IBM Plex Sans Arabic"', '"Cairo"', 'system-ui', '-apple-system', 'Tahoma', 'Arial', 'sans-serif'],
+            sans: ['"IBM Plex Sans Arabic"', 'Tahoma', 'Arial', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
           },
           colors: {
-            paper: '#FAF9F6',
-            surface: '#FFFFFF',
+            paper: '#FAF9F5',
+            panel: '#FFFFFF',
             hairline: '#E2E0D8',
             ink: '#1C1B19',
-            muted: '#636059',
-            indigoAccent: '#273B69',
-            indigoHover: '#1D2D52',
-            darkBg: '#121316',
-            darkCard: '#1A1C21',
-            darkBorder: '#2A2D35',
-            darkInk: '#E8E6E1',
-            darkMuted: '#9A978F',
+            muted: '#615E57',
+            navy: '#1F3A5F',
+            navyHover: '#162B47',
+            darkBg: '#111214',
+            darkPanel: '#181A1E',
+            darkBorder: '#2A2D33',
+            darkInk: '#E6E6E2',
+            darkMuted: '#9A9A94',
           },
         },
       },
@@ -41,9 +41,9 @@
   </script>
 
   <style>
-    body {
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, Tahoma, Arial, sans-serif;
-      font-feature-settings: "tnum" 1;
+    html, body {
+      font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -59,13 +59,12 @@
 </head>
 <body class="min-h-screen bg-paper text-ink dark:bg-darkBg dark:text-darkInk antialiased flex flex-col">
 
-  <!-- Top Academic Hairline -->
-  <div class="h-[2px] w-full bg-indigoAccent dark:bg-neutral-600"></div>
+  <!-- Top Academic Bar -->
+  <div class="h-[3px] w-full bg-navy dark:bg-neutral-600"></div>
 
   <!-- Header -->
-  <header class="bg-surface dark:bg-darkCard border-b border-hairline dark:border-darkBorder sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Title & Department -->
+  <header class="bg-panel dark:bg-darkPanel border-b border-hairline dark:border-darkBorder sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0">
         <h1 class="text-base sm:text-lg font-bold text-ink dark:text-darkInk leading-tight">
           أرشيف المحاضرات
@@ -75,26 +74,21 @@
         </p>
       </div>
 
-      <!-- Quiet Header Actions -->
       <div class="flex items-center gap-2 flex-wrap">
         <button
-          id="refreshBtn"
           type="button"
-          onclick="syncFromSheet(true)"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-xs font-medium text-muted hover:text-ink dark:text-darkMuted dark:hover:text-darkInk transition-colors cursor-pointer"
-          title="تحديث القائمة من جدول المحاضرات"
+          onclick="syncFromGoogleSheet(true)"
+          class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-panel dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-xs font-medium text-muted hover:text-ink dark:text-darkMuted dark:hover:text-darkInk transition-colors cursor-pointer"
+          title="تحديث من جدول Google Sheets"
         >
-          <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span>تحديث</span>
+          تحديث
         </button>
 
         <button
           id="themeToggleBtn"
           type="button"
           onclick="toggleTheme()"
-          class="px-2.5 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-xs font-medium text-muted hover:text-ink dark:text-darkMuted dark:hover:text-darkInk transition-colors cursor-pointer"
+          class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-panel dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-xs font-medium text-muted hover:text-ink dark:text-darkMuted dark:hover:text-darkInk transition-colors cursor-pointer"
         >
           الوضع الليلي
         </button>
@@ -103,9 +97,9 @@
           id="adminHeaderBtn"
           type="button"
           onclick="openAdminFlow()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-xs font-medium text-muted hover:text-ink dark:text-darkMuted dark:hover:text-darkInk transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-panel dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-xs font-medium text-ink dark:text-darkInk transition-colors cursor-pointer"
         >
-          <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           <span>الإدارة</span>
@@ -114,29 +108,34 @@
     </div>
   </header>
 
-  <!-- Compact Admin Bar (Visible only when Admin Mode is unlocked) -->
-  <section id="adminBar" class="hidden bg-surface dark:bg-darkCard border-b border-hairline dark:border-darkBorder">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+  <!-- Admin Control Panel (Hidden until unlocked with PIN) -->
+  <section id="adminBar" class="hidden bg-panel dark:bg-darkPanel border-b border-hairline dark:border-darkBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <a
             href="https://docs.google.com/spreadsheets/d/1_Dpqlk70xElrHT6gf6OvotBejQJHcGbaiLpFNjmmZwk/edit"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-indigoAccent hover:bg-indigoHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold transition-colors"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold transition-colors"
           >
-            <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-            <span>فتح جدول المحاضرات (Google Sheets)</span>
+            <span>فتح جدول Google Sheets للتعديل</span>
           </a>
 
           <button
             type="button"
-            onclick="syncFromSheet(true)"
+            onclick="syncFromGoogleSheet(true)"
             class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-paper dark:bg-darkBg hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-medium text-ink dark:text-darkInk transition-colors cursor-pointer"
           >
             مزامنة الآن
+          </button>
+
+          <button
+            type="button"
+            onclick="openLectureModal()"
+            class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-paper dark:bg-darkBg hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold text-navy dark:text-darkInk transition-colors cursor-pointer"
+          >
+            + إضافة محاضرة جديدة
           </button>
 
           <button
@@ -152,7 +151,7 @@
             onclick="exportUpdatedHTML()"
             class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-paper dark:bg-darkBg hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-medium text-ink dark:text-darkInk transition-colors cursor-pointer"
           >
-            تصدير نسخة محدثة (HTML)
+            تصدير نسخة محدثة (index.html)
           </button>
         </div>
 
@@ -161,23 +160,18 @@
           onclick="lockAdminMode()"
           class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs font-medium text-muted hover:text-ink dark:text-darkMuted dark:hover:text-darkInk transition-colors cursor-pointer"
         >
-          خروج
+          خروج من الإدارة
         </button>
       </div>
 
-      <p class="text-xs text-muted dark:text-darkMuted">
-        أضف أي محاضرة كسطر جديد في الجدول (المادة، القسم، الرقم، العنوان، التدريسي، الرابط) وستظهر تلقائياً للجميع.
-      </p>
-
-      <!-- Live Sync Reminder (Shown when fallback is active) -->
-      <div id="adminSyncWarning" class="hidden px-3 py-2 rounded border border-hairline dark:border-darkBorder bg-paper dark:bg-darkBg text-xs text-ink dark:text-darkInk">
-        ملاحظة: لم يتم الاتصال بجدول Google Sheets المباشر حالياً (يتم عرض النسخة الاحتياطية المدمجة). لتفعيل التحديث التلقائي، افتح الجدول واضبط المشاركة على <strong>أي شخص لديه الرابط (عارض / Viewer)</strong>.
+      <div id="adminSyncNote" class="text-xs text-muted dark:text-darkMuted">
+        التعديلات في جدول Google Sheets تظهر تلقائياً للطلاب بمجرد ضبط مشاركة الجدول على (أي شخص لديه الرابط — عارض).
       </div>
     </div>
   </section>
 
   <!-- Subject Navigation Tabs -->
-  <nav class="bg-surface dark:bg-darkCard border-b border-hairline dark:border-darkBorder">
+  <nav class="bg-panel dark:bg-darkPanel border-b border-hairline dark:border-darkBorder">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div id="subjectTabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
         <!-- Populated dynamically -->
@@ -187,11 +181,12 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5">
-    <!-- Search Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+    <!-- Search & Section Filter Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+      <!-- Live Search -->
       <div class="relative flex-1 max-w-md">
         <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-muted dark:text-darkMuted">
-          <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.3a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
         </span>
@@ -199,8 +194,8 @@
           id="searchInput"
           type="text"
           oninput="handleSearch(this.value)"
-          placeholder="بحث بالعنوان، التدريسي، المادة، أو رقم المحاضرة..."
-          class="w-full pr-9 pl-8 py-2 text-xs sm:text-sm rounded bg-surface dark:bg-darkCard border border-hairline dark:border-darkBorder text-ink dark:text-darkInk placeholder-muted dark:placeholder-darkMuted focus:outline-none focus:border-indigoAccent dark:focus:border-neutral-400 transition-colors"
+          placeholder="بحث بالعنوان، التدريسي، المادة، أو نوع الملف..."
+          class="w-full pr-9 pl-8 py-2 text-xs sm:text-sm rounded bg-panel dark:bg-darkPanel border border-hairline dark:border-darkBorder text-ink dark:text-darkInk placeholder-muted dark:placeholder-darkMuted focus:outline-none focus:border-navy dark:focus:border-neutral-400 transition-colors"
         />
         <button
           id="clearSearchBtn"
@@ -209,38 +204,47 @@
           class="hidden absolute inset-y-0 left-0 pl-2.5 flex items-center text-muted hover:text-ink dark:hover:text-darkInk cursor-pointer"
           aria-label="مسح البحث"
         >
-          <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div id="visibleCountLabel" class="text-xs text-muted dark:text-darkMuted tabular-nums"></div>
+      <!-- Section Filter Pills & Count -->
+      <div class="flex flex-wrap items-center justify-between md:justify-end gap-3">
+        <div id="sectionPills" class="inline-flex items-center rounded border border-hairline dark:border-darkBorder bg-panel dark:bg-darkPanel p-0.5">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="visibleCountLabel" class="text-xs text-muted dark:text-darkMuted tabular-nums"></div>
+      </div>
     </div>
 
-    <!-- Lectures Tables Grouped by النظري & العملي -->
+    <!-- Lectures Container (Grouped by القسم النظري & القسم العملي) -->
     <div id="lecturesOutput" class="space-y-6">
       <!-- Populated dynamically -->
     </div>
   </main>
 
   <!-- Institutional Footer -->
-  <footer class="mt-auto border-t border-hairline dark:border-darkBorder bg-surface dark:bg-darkCard">
+  <footer class="mt-auto border-t border-hairline dark:border-darkBorder bg-panel dark:bg-darkPanel">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted dark:text-darkMuted">
       <span>كلية التقنيات الصحية والطبية — جامعة الفرات الأوسط التقنية</span>
-      <span id="footerSyncStatus" class="tabular-nums">جاري التحقق من جدول المحاضرات...</span>
+      <span id="footerSyncStatus" class="inline-flex items-center gap-1.5 tabular-nums">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-neutral-400 inline-block"></span>
+        <span id="syncText">جاري التحقق من جدول المحاضرات...</span>
+      </span>
     </div>
   </footer>
 
   <!-- ======================================================================= -->
   <!-- MODAL 1: ADMIN PIN ENTRY                                                -->
   <!-- ======================================================================= -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
-    <div class="w-full max-w-xs bg-surface dark:bg-darkCard border border-hairline dark:border-darkBorder rounded overflow-hidden">
+  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div class="w-full max-w-xs bg-panel dark:bg-darkPanel border border-hairline dark:border-darkBorder rounded overflow-hidden">
       <div class="px-4 py-3 border-b border-hairline dark:border-darkBorder flex items-center justify-between">
         <h2 class="text-sm font-bold text-ink dark:text-darkInk">دخول الإدارة</h2>
-        <button type="button" onclick="closeModal('pinModal')" class="text-muted hover:text-ink dark:hover:text-darkInk cursor-pointer" aria-label="إغلاق">
-          <svg width="15" height="15" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <button type="button" onclick="closeModal('pinModal')" class="text-muted hover:text-ink dark:hover:text-darkInk cursor-pointer p-1" aria-label="إغلاق">
+          <svg width="15" height="15" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -250,16 +254,26 @@
           <label for="pinInput" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1.5">
             أدخل الرمز السري للإدارة
           </label>
-          <input
-            id="pinInput"
-            type="password"
-            inputmode="numeric"
-            autocomplete="off"
-            required
-            class="w-full px-3 py-2 text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-indigoAccent dark:focus:border-neutral-400"
-          />
+          <div class="relative">
+            <input
+              id="pinInput"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              required
+              class="w-full pr-3 pl-14 py-2 text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy dark:focus:border-neutral-400"
+            />
+            <button
+              id="togglePinVisBtn"
+              type="button"
+              onclick="togglePinVisibility()"
+              class="absolute inset-y-0 left-0 px-3 text-xs font-medium text-muted hover:text-ink dark:text-darkMuted dark:hover:text-darkInk cursor-pointer"
+            >
+              إظهار
+            </button>
+          </div>
           <p id="pinError" class="hidden text-xs text-red-700 dark:text-red-400 mt-1.5">
-            الرمز السري غير صحيح.
+            الرمز السري غير صحيح. يرجى المحاولة مرة أخرى.
           </p>
         </div>
         <div class="flex items-center justify-end gap-2">
@@ -272,7 +286,7 @@
           </button>
           <button
             type="submit"
-            class="px-4 py-1.5 rounded bg-indigoAccent hover:bg-indigoHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer"
+            class="px-4 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer"
           >
             دخول
           </button>
@@ -284,12 +298,12 @@
   <!-- ======================================================================= -->
   <!-- MODAL 2: CHANGE ADMIN PIN                                               -->
   <!-- ======================================================================= -->
-  <div id="changePinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
-    <div class="w-full max-w-xs bg-surface dark:bg-darkCard border border-hairline dark:border-darkBorder rounded overflow-hidden">
+  <div id="changePinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div class="w-full max-w-xs bg-panel dark:bg-darkPanel border border-hairline dark:border-darkBorder rounded overflow-hidden">
       <div class="px-4 py-3 border-b border-hairline dark:border-darkBorder flex items-center justify-between">
         <h2 class="text-sm font-bold text-ink dark:text-darkInk">تغيير الرمز السري</h2>
-        <button type="button" onclick="closeModal('changePinModal')" class="text-muted hover:text-ink dark:hover:text-darkInk cursor-pointer" aria-label="إغلاق">
-          <svg width="15" height="15" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <button type="button" onclick="closeModal('changePinModal')" class="text-muted hover:text-ink dark:hover:text-darkInk cursor-pointer p-1" aria-label="إغلاق">
+          <svg width="15" height="15" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -297,15 +311,16 @@
       <form onsubmit="saveNewPin(event)" class="p-4 space-y-3">
         <div>
           <label for="newPinInput" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">
-            الرمز الجديد (4 أرقام أو أكثر)
+            الرمز الجديد (4 خانات على الأقل)
           </label>
           <input
             id="newPinInput"
             type="password"
+            inputmode="numeric"
             minlength="4"
             autocomplete="off"
             required
-            class="w-full px-3 py-1.5 text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-indigoAccent dark:focus:border-neutral-400"
+            class="w-full px-3 py-2 text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy dark:focus:border-neutral-400"
           />
         </div>
         <div>
@@ -315,10 +330,11 @@
           <input
             id="confirmPinInput"
             type="password"
+            inputmode="numeric"
             minlength="4"
             autocomplete="off"
             required
-            class="w-full px-3 py-1.5 text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-indigoAccent dark:focus:border-neutral-400"
+            class="w-full px-3 py-2 text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy dark:focus:border-neutral-400"
           />
           <p id="changePinError" class="hidden text-xs text-red-700 dark:text-red-400 mt-1.5"></p>
         </div>
@@ -332,12 +348,113 @@
           </button>
           <button
             type="submit"
-            class="px-4 py-1.5 rounded bg-indigoAccent hover:bg-indigoHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer"
+            class="px-4 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer"
           >
             حفظ الرمز
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: ADD / EDIT LECTURE                                             -->
+  <!-- ======================================================================= -->
+  <div id="lectureModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div class="w-full max-w-lg bg-panel dark:bg-darkPanel border border-hairline dark:border-darkBorder rounded overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-4 py-3 border-b border-hairline dark:border-darkBorder flex items-center justify-between">
+        <h2 id="lectureModalTitle" class="text-sm font-bold text-ink dark:text-darkInk">إضافة محاضرة جديدة</h2>
+        <button type="button" onclick="closeModal('lectureModal')" class="text-muted hover:text-ink dark:hover:text-darkInk cursor-pointer p-1" aria-label="إغلاق">
+          <svg width="15" height="15" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="lectureForm" onsubmit="saveLecture(event)" class="p-4 space-y-3 overflow-y-auto">
+        <input type="hidden" id="editIndexInput" value="-1" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="lecSubject" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">المادة</label>
+            <select id="lecSubject" required class="w-full px-3 py-2 text-xs sm:text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy">
+              <option value="الأحياء">الأحياء</option>
+              <option value="الكيمياء">الكيمياء</option>
+              <option value="الفيزياء الطبية">الفيزياء الطبية</option>
+              <option value="المصطلحات الطبية">المصطلحات الطبية</option>
+              <option value="اللغة العربية">اللغة العربية</option>
+            </select>
+          </div>
+          <div>
+            <label for="lecSection" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">القسم</label>
+            <select id="lecSection" required class="w-full px-3 py-2 text-xs sm:text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy">
+              <option value="نظري">نظري</option>
+              <option value="عملي">عملي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="lecCode" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">الرمز / الرقم</label>
+            <input id="lecCode" type="text" required placeholder="مثال: Lec 3 أو Lab 2" class="w-full px-3 py-2 text-xs sm:text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy" />
+          </div>
+          <div>
+            <label for="lecType" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">نوع الملف</label>
+            <select id="lecType" class="w-full px-3 py-2 text-xs sm:text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy">
+              <option value="PDF">PDF</option>
+              <option value="PPTX">PPTX</option>
+              <option value="DOCX">DOCX</option>
+              <option value="LINK">رابط</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="lecTitle" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">عنوان المحاضرة</label>
+          <input id="lecTitle" type="text" required placeholder="اكتب عنوان المحاضرة..." class="w-full px-3 py-2 text-xs sm:text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy" />
+        </div>
+
+        <div>
+          <label for="lecLecturer" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">التدريسي</label>
+          <input id="lecLecturer" type="text" placeholder="اسم التدريسي" class="w-full px-3 py-2 text-xs sm:text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk focus:outline-none focus:border-navy" />
+        </div>
+
+        <div>
+          <label for="lecUrl" class="block text-xs font-medium text-muted dark:text-darkMuted mb-1">رابط Google Drive</label>
+          <input id="lecUrl" type="url" dir="ltr" required placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3 py-2 text-xs sm:text-sm rounded bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-darkInk text-left focus:outline-none focus:border-navy" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('lectureModal')" class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs font-medium text-muted hover:text-ink dark:text-darkMuted cursor-pointer">
+            إلغاء
+          </button>
+          <button type="submit" class="px-4 py-1.5 rounded bg-navy hover:bg-navyHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-semibold cursor-pointer">
+            حفظ المحاضرة
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: CONFIRM DELETE                                                 -->
+  <!-- ======================================================================= -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div class="w-full max-w-xs bg-panel dark:bg-darkPanel border border-hairline dark:border-darkBorder rounded overflow-hidden">
+      <div class="px-4 py-3 border-b border-hairline dark:border-darkBorder">
+        <h2 class="text-sm font-bold text-ink dark:text-darkInk">تأكيد الحذف</h2>
+      </div>
+      <div class="p-4 space-y-4">
+        <p id="deleteModalMessage" class="text-xs text-muted dark:text-darkMuted leading-relaxed"></p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('deleteModal')" class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs font-medium text-muted hover:text-ink dark:text-darkMuted cursor-pointer">
+            إلغاء
+          </button>
+          <button type="button" onclick="executeDeleteLecture()" class="px-4 py-1.5 rounded bg-red-700 hover:bg-red-800 text-white text-xs font-semibold cursor-pointer">
+            حذف
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -349,285 +466,346 @@
     // 1. CONFIGURATION & CONSTANTS
     // =========================================================================
     const SHEET_ID = '1_Dpqlk70xElrHT6gf6OvotBejQJHcGbaiLpFNjmmZwk';
-    const JSONP_URL_BASE = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler=__lecturesSheetCb&headers=1`;
-    const CSV_URL_BASE = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
-    const THEME_STORAGE_KEY = 'cosmetology_archive_theme_v3';
+    const JSONP_URL_BASE = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler=__lecturesSheetCallback&headers=1`;
+    const CSV_URL_BASE = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
+
+    // Brand-new localStorage keys so any broken cached hash from earlier versions is ignored
     const PIN_STORAGE_KEY = 'cosmetology_archive_pin_hash_v3';
+    const THEME_STORAGE_KEY = 'cosmetology_archive_theme_v3';
 
-    const DEFAULT_SUBJECT_ORDER = ['أحياء', 'كيمياء', 'فيزياء طبية', 'مصطلحات طبية', 'عربي'];
-
-    // SHA-256 hash of default admin PIN (markers allow clean export when PIN is changed)
-    let EMBEDDED_PIN_HASH = /*__PIN_HASH_START__*/"12699c62f49c0198014d936c335518e6b4f516c496231340f3b5f8e1a6668018"/*__PIN_HASH_END__*/;
-
-    // =========================================================================
-    // 2. EMBEDDED BACKUP DATA (ALL 21 LECTURES)
-    // =========================================================================
-    const BACKUP_LECTURES = [
-      {
-        subject: 'أحياء',
-        section: 'نظري',
-        code: 'Lec 1+2',
-        title: 'Introduction to Biology & Cell Theory',
-        lecturer: 'م.د منتظر رياض لفتة / م. انعام مهدي',
-        url: 'https://drive.google.com/file/d/1eVE2znoMvADGYA5QTKVFiCbdU6Zzsyyg/view?usp=drivesdk',
-      },
-      {
-        subject: 'أحياء',
-        section: 'نظري',
-        code: 'Lec 2 (تكملة)',
-        title: 'Characteristics of Living Things & Taxonomy',
-        lecturer: 'د. منتظر رياض لفتة',
-        url: 'https://drive.google.com/file/d/14_1suV3o1IGmC1TJCfaSiz_7GD-NsX42/view?usp=drivesdk',
-      },
-      {
-        subject: 'أحياء',
-        section: 'عملي',
-        code: 'Lab 1',
-        title: 'The Microscope',
-        lecturer: 'M.Sc. Sabreen Ghazi',
-        url: 'https://drive.google.com/file/d/1xK0NTgow6ygMbaEf0loEM4CuMQ3elgpu/view?usp=drivesdk',
-      },
-      {
-        subject: 'أحياء',
-        section: 'عملي',
-        code: 'Lab 2',
-        title: 'The Cell',
-        lecturer: 'M.Sc. Sabreen Ghazi',
-        url: 'https://drive.google.com/file/d/1DAgC6UTaW_80dPkzsq_ik0MijHB6Ukvj/view?usp=drivesdk',
-      },
-      {
-        subject: 'أحياء',
-        section: 'عملي',
-        code: 'Lab 3',
-        title: 'Transport Across the Cell Membrane',
-        lecturer: 'M.Sc. Sabreen Ghazi',
-        url: 'https://drive.google.com/file/d/1_KXGySjHU9GPi5HZf6ttmiKJsmd_70iH/view?usp=drivesdk',
-      },
-      {
-        subject: 'أحياء',
-        section: 'عملي',
-        code: 'Practical',
-        title: 'Capillary and Venous Blood Sampling',
-        lecturer: 'M.Sc. Zaid Hasan Ali',
-        url: 'https://drive.google.com/file/d/1fs_17X-oIG3mF2Eq4t1qqEDWa_tXWaUU/view?usp=drivesdk',
-      },
-      {
-        subject: 'كيمياء',
-        section: 'نظري',
-        code: 'Lec 1',
-        title: 'Scope of Biochemistry in Health and Disease',
-        lecturer: 'Ammar K. Madlool',
-        url: 'https://drive.google.com/file/d/1Y7jJDzVjvt97GKdqGCNKWaGQrH_AXjP3/view?usp=drivesdk',
-      },
-      {
-        subject: 'كيمياء',
-        section: 'نظري',
-        code: 'Lec 2',
-        title: 'Solutions and Their Concentrations',
-        lecturer: 'Ammar K. Madlool',
-        url: 'https://drive.google.com/file/d/1n_KJ34tSYoSQKOX1j2MRwP7nCQeU6sA5/view?usp=drivesdk',
-      },
-      {
-        subject: 'كيمياء',
-        section: 'نظري',
-        code: 'Lec 3',
-        title: 'States of Matter & Gases',
-        lecturer: 'Ammar K. Madlool',
-        url: 'https://drive.google.com/file/d/1sagpzxdS_9OJQigD0FKShLApYMKvyWcz/view?usp=drivesdk',
-      },
-      {
-        subject: 'كيمياء',
-        section: 'نظري',
-        code: 'Lec 4',
-        title: 'Radioactivity, Radioactive Isotopes & pH',
-        lecturer: 'Ammar K. Madlool',
-        url: 'https://drive.google.com/file/d/147V9bvaeUlGq4tmj0kXw586OescM3t-Y/view?usp=drivesdk',
-      },
-      {
-        subject: 'كيمياء',
-        section: 'عملي',
-        code: 'Lab 1',
-        title: 'Laboratory Safety & Equipment',
-        lecturer: 'M.Sc. Zaid Hasan Ali',
-        url: 'https://drive.google.com/file/d/1W7rP6UfL0SYFoT6ovmgA140CltS9v0Kp/view?usp=drivesdk',
-      },
-      {
-        subject: 'كيمياء',
-        section: 'عملي',
-        code: 'Lab 2',
-        title: 'Preparation of Solutions',
-        lecturer: 'M.Sc. Zaid Hasan Ali / M.Sc. Fatima Hamza',
-        url: 'https://drive.google.com/file/d/19b9pwj0JMJHYKZH3D3Od4_oIkhPd2Ci4/view?usp=drivesdk',
-      },
-      {
-        subject: 'كيمياء',
-        section: 'عملي',
-        code: 'Lab 4',
-        title: 'Volumetric Methods – Titration',
-        lecturer: 'M.Sc. Zaid Hasan Ali',
-        url: 'https://drive.google.com/file/d/1_k7Ivpl0vGIPseRRGiydt9e2QB9ElWSE/view?usp=drivesdk',
-      },
-      {
-        subject: 'فيزياء طبية',
-        section: 'نظري',
-        code: 'Lec 1',
-        title: 'Physics of the Skeleton (Part 1)',
-        lecturer: 'Dr. Thulfiqar Nadhim',
-        url: 'https://drive.google.com/file/d/1rdcLNuZgqRfzdniUbIZ5Xhw1XUHOVoO-/view?usp=drivesdk',
-      },
-      {
-        subject: 'فيزياء طبية',
-        section: 'نظري',
-        code: 'Lec 2',
-        title: 'Physics of the Skeleton (Part 2)',
-        lecturer: 'Dr. Thulfiqar Nadhim',
-        url: 'https://drive.google.com/file/d/15k6ePndxla-Iw_lNH87lAXIpk7TT3gNR/view?usp=drivesdk',
-      },
-      {
-        subject: 'فيزياء طبية',
-        section: 'عملي',
-        code: 'Lab 1',
-        title: 'Force on and in the Body',
-        lecturer: 'M.Sc. Haider Nomas',
-        url: 'https://drive.google.com/file/d/1YI6l51FaOucAGQ_I2UU1RkgdVjZcXFfr/view?usp=drivesdk',
-      },
-      {
-        subject: 'فيزياء طبية',
-        section: 'عملي',
-        code: 'Lab 2',
-        title: 'Blood Pressure',
-        lecturer: 'M.Sc. Haider Nomas',
-        url: 'https://drive.google.com/file/d/1MPA0P5_kRnUTEsRCYPMSQph2T2ZBkitR/view?usp=drivesdk',
-      },
-      {
-        subject: 'مصطلحات طبية',
-        section: 'نظري',
-        code: 'Lec 1',
-        title: 'Medical Terminology, Roots & Anatomical Planes',
-        lecturer: 'Dr. Fahad Abo-Ghneim',
-        url: 'https://drive.google.com/file/d/11ciqH4PBNuxaHjYGb_932LC6eqhZJCT7/view?usp=drivesdk',
-      },
-      {
-        subject: 'مصطلحات طبية',
-        section: 'نظري',
-        code: 'Lec 2',
-        title: 'The Integumentary System',
-        lecturer: 'Dr. Fahad Abo-Ghneim',
-        url: 'https://drive.google.com/file/d/1I4yxa8ZPZJlPfFWAjlaYtsicMJM0TOrw/view?usp=drivesdk',
-      },
-      {
-        subject: 'عربي',
-        section: 'نظري',
-        code: 'Lec 1',
-        title: 'اللغة العربية: المفهوم، الوظائف، والخصائص',
-        lecturer: 'م.م حسن علي حسن',
-        url: 'https://drive.google.com/file/d/1-jm7dM1jgksQaopw7Gs4lHFHoVR9yx83/view?usp=drivesdk',
-      },
-      {
-        subject: 'عربي',
-        section: 'نظري',
-        code: 'Lec 2',
-        title: 'مفهوم الأخطاء اللغوية وأنواعها',
-        lecturer: 'قسم التقنيات الصحية والطبية',
-        url: 'https://drive.google.com/file/d/1LffdWmgtFGesQUl2l1AUB4_zuJ8RrdF3/view?usp=drivesdk',
-      },
+    const SUBJECT_ORDER = [
+      'الأحياء',
+      'الكيمياء',
+      'الفيزياء الطبية',
+      'المصطلحات الطبية',
+      'اللغة العربية',
     ];
 
+    // Exact FIPS 180-4 SHA-256 hex digest of "7744"
+    const DEFAULT_PIN_HASH = /*__PIN_HASH_START__*/"03ca1c3278cf01923ea5fbf6780b3dace51a548cf7829816be97d6621a66cc8e"/*__PIN_HASH_END__*/;
+
     // =========================================================================
-    // 3. APPLICATION STATE
+    // 2. BUILT-IN 21 LECTURES DATASET (FALLBACK + EXPORTABLE)
+    // =========================================================================
+    const BACKUP_LECTURES = /*__LECTURES_START__*/[
+      {
+        subject: "الأحياء",
+        section: "نظري",
+        code: "Lec 1+2",
+        title: "Introduction, Cell Theory & Branches of Biology",
+        lecturer: "م. أنعام مهدي / د. منتظر رياض لفتة",
+        type: "DOCX",
+        url: "https://drive.google.com/file/d/1eVE2znoMvADGYA5QTKVFiCbdU6Zzsyyg/view"
+      },
+      {
+        subject: "الأحياء",
+        section: "نظري",
+        code: "تكملة Lec 2",
+        title: "Characteristics of Living Things & Taxonomy",
+        lecturer: "د. منتظر رياض لفتة",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/14_1suV3o1IGmC1TJCfaSiz_7GD-NsX42/view"
+      },
+      {
+        subject: "الأحياء",
+        section: "عملي",
+        code: "Lab 1",
+        title: "The Microscope (المجهر وأجزاؤه)",
+        lecturer: "م.م. صابرين غازي",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1xK0NTgow6ygMbaEf0loEM4CuMQ3elgpu/view"
+      },
+      {
+        subject: "الأحياء",
+        section: "عملي",
+        code: "Lab 2",
+        title: "The Cell (الخلية وعضياتها)",
+        lecturer: "م.م. صابرين غازي",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1DAgC6UTaW_80dPkzsq_ik0MijHB6Ukvj/view"
+      },
+      {
+        subject: "الأحياء",
+        section: "عملي",
+        code: "Lab 3",
+        title: "Transport Across Cell Membrane (النقل عبر الغشاء)",
+        lecturer: "م.م. صابرين غازي",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1_KXGySjHU9GPi5HZf6ttmiKJsmd_70iH/view"
+      },
+      {
+        subject: "الأحياء",
+        section: "عملي",
+        code: "Practical",
+        title: "Capillary and Venous Blood Sampling (سحب الدم)",
+        lecturer: "م.م. زيد حسن علي",
+        type: "PPTX",
+        url: "https://drive.google.com/file/d/1fs_17X-oIG3mF2Eq4t1qqEDWa_tXWaUU/view"
+      },
+      {
+        subject: "الكيمياء",
+        section: "نظري",
+        code: "Lec 1",
+        title: "Scope of Biochemistry in Health and Disease",
+        lecturer: "م. عمار كاظم مدلول",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1Y7jJDzVjvt97GKdqGCNKWaGQrH_AXjP3/view"
+      },
+      {
+        subject: "الكيمياء",
+        section: "نظري",
+        code: "Lec 2",
+        title: "Solutions and Their Concentrations (المحاليل وتراكيزها)",
+        lecturer: "م. عمار كاظم مدلول",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1n_KJ34tSYoSQKOX1j2MRwP7nCQeU6sA5/view"
+      },
+      {
+        subject: "الكيمياء",
+        section: "نظري",
+        code: "Lec 3",
+        title: "States of Matter & Gases (حالات المادة والغازات)",
+        lecturer: "م. عمار كاظم مدلول",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1sagpzxdS_9OJQigD0FKShLApYMKvyWcz/view"
+      },
+      {
+        subject: "الكيمياء",
+        section: "نظري",
+        code: "Lec 4",
+        title: "Radioactivity, Radioactive Isotopes & pH",
+        lecturer: "م. عمار كاظم مدلول",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/147V9bvaeUlGq4tmj0kXw586OescM3t-Y/view"
+      },
+      {
+        subject: "الكيمياء",
+        section: "عملي",
+        code: "Lab 1",
+        title: "Laboratory Safety & Equipment (السلامة والأدوات المختبرية)",
+        lecturer: "م.م. زيد حسن علي",
+        type: "PPTX",
+        url: "https://drive.google.com/file/d/1W7rP6UfL0SYFoT6ovmgA140CltS9v0Kp/view"
+      },
+      {
+        subject: "الكيمياء",
+        section: "عملي",
+        code: "Lab 2",
+        title: "Preparation of Solutions (تحضير المحاليل)",
+        lecturer: "م.م. زيد حسن علي / م.م. فاطمة حمزة",
+        type: "PPTX",
+        url: "https://drive.google.com/file/d/19b9pwj0JMJHYKZH3D3Od4_oIkhPd2Ci4/view"
+      },
+      {
+        subject: "الكيمياء",
+        section: "عملي",
+        code: "Lab 4",
+        title: "Volumetric Methods – Titration (التسحيح الحجمي)",
+        lecturer: "م.م. زيد حسن علي",
+        type: "PPTX",
+        url: "https://drive.google.com/file/d/1_k7Ivpl0vGIPseRRGiydt9e2QB9ElWSE/view"
+      },
+      {
+        subject: "الفيزياء الطبية",
+        section: "نظري",
+        code: "Lec 1",
+        title: "Physics of the Skeleton (Part 1)",
+        lecturer: "د. ذو الفقار ناظم",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1rdcLNuZgqRfzdniUbIZ5Xhw1XUHOVoO-/view"
+      },
+      {
+        subject: "الفيزياء الطبية",
+        section: "نظري",
+        code: "Lec 2",
+        title: "Physics of the Skeleton (Part 2)",
+        lecturer: "د. ذو الفقار ناظم",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/15k6ePndxla-Iw_lNH87lAXIpk7TT3gNR/view"
+      },
+      {
+        subject: "الفيزياء الطبية",
+        section: "عملي",
+        code: "Practical 1",
+        title: "Force on and in the Body (القوى في الجسم)",
+        lecturer: "م.م. حيدر نوماس",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1YI6l51FaOucAGQ_I2UU1RkgdVjZcXFfr/view"
+      },
+      {
+        subject: "الفيزياء الطبية",
+        section: "عملي",
+        code: "Practical 2",
+        title: "Blood Pressure (ضغط الدم)",
+        lecturer: "م.م. حيدر نوماس",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1MPA0P5_kRnUTEsRCYPMSQph2T2ZBkitR/view"
+      },
+      {
+        subject: "المصطلحات الطبية",
+        section: "نظري",
+        code: "Lec 1",
+        title: "Medical Terminology Basics & Anatomical Planes",
+        lecturer: "د. فهد أبو غنيم",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/11ciqH4PBNuxaHjYGb_932LC6eqhZJCT7/view"
+      },
+      {
+        subject: "المصطلحات الطبية",
+        section: "نظري",
+        code: "Lec 2",
+        title: "The Integumentary System & Dermatology Terms",
+        lecturer: "د. فهد أبو غنيم",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1I4yxa8ZPZJlPfFWAjlaYtsicMJM0TOrw/view"
+      },
+      {
+        subject: "اللغة العربية",
+        section: "نظري",
+        code: "المحاضرة الأولى",
+        title: "مفهوم اللغة ووظائفها وعناصرها وخصائصها",
+        lecturer: "م.م. حسن علي حسن",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1-jm7dM1jgksQaopw7Gs4lHFHoVR9yx83/view"
+      },
+      {
+        subject: "اللغة العربية",
+        section: "نظري",
+        code: "المحاضرة الثانية",
+        title: "الأخطاء اللغوية والنحوية والإملائية الشائعة",
+        lecturer: "قسم التقنيات الصحية والطبية",
+        type: "PDF",
+        url: "https://drive.google.com/file/d/1LffdWmgtFGesQUl2l1AUB4_zuJ8RrdF3/view"
+      }
+    ]/*__LECTURES_END__*/;
+
+    // =========================================================================
+    // 3. STANDARD FIPS 180-4 PURE-JS SHA-256 IMPLEMENTATION
+    //    Verified: sha256Hex("7744") === "03ca1c3278cf01923ea5fbf6780b3dace51a548cf7829816be97d6621a66cc8e"
+    // =========================================================================
+    const SHA256_K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ];
+
+    function utf8ToBytes(str) {
+      if (typeof TextEncoder !== 'undefined') {
+        return new TextEncoder().encode(str);
+      }
+      const utf8 = unescape(encodeURIComponent(str));
+      const bytes = new Uint8Array(utf8.length);
+      for (let i = 0; i < utf8.length; i++) {
+        bytes[i] = utf8.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function sha256Hex(str) {
+      const msg = utf8ToBytes(String(str));
+      const bitLen = msg.length * 8;
+
+      // Pad message: 0x80, then 0x00 bytes until length ≡ 56 (mod 64), then 64-bit big-endian bit length
+      const paddedLen = (((msg.length + 9 + 63) >> 6) << 6);
+      const padded = new Uint8Array(paddedLen);
+      padded.set(msg, 0);
+      padded[msg.length] = 0x80;
+
+      const view = new DataView(padded.buffer);
+      view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+      let h0 = 0x6a09e667;
+      let h1 = 0xbb67ae85;
+      let h2 = 0x3c6ef372;
+      let h3 = 0xa54ff53a;
+      let h4 = 0x510e527f;
+      let h5 = 0x9b05688c;
+      let h6 = 0x1f83d9ab;
+      let h7 = 0x5be0cd19;
+
+      const w = new Uint32Array(64);
+
+      for (let offset = 0; offset < paddedLen; offset += 64) {
+        for (let i = 0; i < 16; i++) {
+          w[i] = view.getUint32(offset + i * 4, false);
+        }
+        for (let i = 16; i < 64; i++) {
+          const w15 = w[i - 15];
+          const w2 = w[i - 2];
+          const s0 = ((w15 >>> 7) | (w15 << 25)) ^ ((w15 >>> 18) | (w15 << 14)) ^ (w15 >>> 3);
+          const s1 = ((w2 >>> 17) | (w2 << 15)) ^ ((w2 >>> 19) | (w2 << 13)) ^ (w2 >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+
+        for (let i = 0; i < 64; i++) {
+          const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+          const ch = (e & f) ^ (~e & g);
+          const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+          const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+
+          h = g;
+          g = f;
+          f = e;
+          e = (d + temp1) >>> 0;
+          d = c;
+          c = b;
+          b = a;
+          a = (temp1 + temp2) >>> 0;
+        }
+
+        h0 = (h0 + a) >>> 0;
+        h1 = (h1 + b) >>> 0;
+        h2 = (h2 + c) >>> 0;
+        h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0;
+        h5 = (h5 + f) >>> 0;
+        h6 = (h6 + g) >>> 0;
+        h7 = (h7 + h) >>> 0;
+      }
+
+      return [h0, h1, h2, h3, h4, h5, h6, h7]
+        .map((n) => n.toString(16).padStart(8, '0'))
+        .join('');
+    }
+
+    // Normalize Arabic-Indic (٠-٩) and Persian (۰-۹) digits to ASCII (0-9) and trim
+    function normalizePin(raw) {
+      if (!raw) return '';
+      return String(raw)
+        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+        .trim();
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE
     // =========================================================================
     const state = {
-      lectures: BACKUP_LECTURES.slice(),
+      lectures: BACKUP_LECTURES.map((l) => ({ ...l })),
       activeSubject: 'الكل',
+      activeSection: 'الكل', // 'الكل' | 'نظري' | 'عملي'
       searchQuery: '',
       syncStatus: 'syncing', // 'syncing' | 'live' | 'fallback'
       lastSyncTime: null,
       adminUnlocked: false,
-      activePinHash: EMBEDDED_PIN_HASH,
+      activePinHash: DEFAULT_PIN_HASH,
+      pendingDeleteIndex: -1,
     };
 
     let toastTimer = null;
 
     // =========================================================================
-    // 4. PURE-JS SHA-256 (WORKS RELIABLY IN ALL CONTEXTS, NO crypto.subtle NEEDED)
-    // =========================================================================
-    function sha256(str) {
-      const ascii = unescape(encodeURIComponent(str));
-      const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
-      const maxWord = Math.pow(2, 32);
-      const words = [];
-      const asciiBitLength = ascii.length * 8;
-
-      let hash = sha256.h || [];
-      let k = sha256.k || [];
-      let primeCounter = k.length;
-      const isComposite = {};
-
-      for (let candidate = 2; primeCounter < 64; candidate++) {
-        if (!isComposite[candidate]) {
-          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
-          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
-        }
-      }
-      sha256.h = hash.slice(0);
-      sha256.k = k.slice(0);
-
-      let padded = ascii + '\x80';
-      while ((padded.length % 64) - 56) padded += '\x00';
-      for (let i = 0; i < padded.length; i++) {
-        const j = padded.charCodeAt(i);
-        if (j >> 8) return '';
-        words[i >> 2] |= j << (((3 - i) % 4) * 8);
-      }
-      words[words.length] = (asciiBitLength / maxWord) | 0;
-      words[words.length] = asciiBitLength;
-
-      let currentHash = hash.slice(0, 8);
-      for (let j = 0; j < words.length; ) {
-        const w = words.slice(j, (j += 16));
-        const oldHash = currentHash.slice(0);
-        for (let i = 0; i < 64; i++) {
-          const w15 = w[i - 15];
-          const w2 = w[i - 2];
-          const a = currentHash[0];
-          const e = currentHash[4];
-          const temp1 =
-            currentHash[7] +
-            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-            ((e & currentHash[5]) ^ (~e & currentHash[6])) +
-            k[i] +
-            (w[i] =
-              i < 16
-                ? w[i]
-                : (w[i - 16] +
-                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                    w[i - 7] +
-                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
-                  0);
-          const temp2 =
-            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-            ((a & currentHash[1]) ^ (a & currentHash[2]) ^ (currentHash[1] & currentHash[2]));
-
-          currentHash = [(temp1 + temp2) | 0].concat(currentHash);
-          currentHash[4] = (currentHash[4] + temp1) | 0;
-          currentHash.pop();
-        }
-        for (let i = 0; i < 8; i++) currentHash[i] = (currentHash[i] + oldHash[i]) | 0;
-      }
-
-      let result = '';
-      for (let i = 0; i < 8; i++) {
-        for (let j = 3; j + 1; j--) {
-          const b = (currentHash[i] >> (j * 8)) & 255;
-          result += (b < 16 ? '0' : '') + b.toString(16);
-        }
-      }
-      return result;
-    }
-
-    // =========================================================================
-    // 5. NORMALIZATION & GOOGLE DRIVE LINK HELPERS
+    // 5. HELPERS & NORMALIZERS
     // =========================================================================
     function esc(str) {
       if (!str) return '';
@@ -642,30 +820,37 @@
     function normalizeSubject(raw) {
       const s = (raw || '').trim().replace(/\s+/g, ' ');
       if (!s) return 'عام';
-      const noAl = s.replace(/^ال/, '').trim();
-      if (['احياء', 'أحياء', 'احياء بشرية', 'أحياء بشرية'].includes(noAl)) return 'أحياء';
-      if (['كيمياء', 'كيمياء عامة'].includes(noAl)) return 'كيمياء';
-      if (['فيزياء', 'فيزياء طبية'].includes(noAl)) return 'فيزياء طبية';
-      if (['مصطلحات', 'مصطلحات طبية'].includes(noAl)) return 'مصطلحات طبية';
-      if (['عربي', 'لغة عربية'].includes(noAl) || s === 'اللغة العربية') return 'عربي';
+      const noAl = s.replace(/^ال/, '').trim().toLowerCase();
+      if (['احياء', 'أحياء', 'احياء بشرية', 'أحياء بشرية', 'biology'].includes(noAl)) return 'الأحياء';
+      if (['كيمياء', 'كيمياء عامة', 'chemistry'].includes(noAl)) return 'الكيمياء';
+      if (['فيزياء', 'فيزياء طبية', 'medical physics', 'physics'].includes(noAl)) return 'الفيزياء الطبية';
+      if (['مصطلحات', 'مصطلحات طبية', 'medical terminology', 'terminology'].includes(noAl)) return 'المصطلحات الطبية';
+      if (['عربي', 'لغة عربية', 'arabic'].includes(noAl) || s === 'اللغة العربية') return 'اللغة العربية';
       return s;
     }
 
     function normalizeSection(raw) {
       const s = (raw || '').trim().toLowerCase();
-      if (!s) return 'نظري';
       if (s.includes('عملي') || s.includes('lab') || s.includes('practical')) {
         return 'عملي';
       }
       return 'نظري';
     }
 
+    function normalizeType(raw, url) {
+      const t = (raw || '').trim().toUpperCase();
+      if (['PDF', 'PPTX', 'PPT', 'DOCX', 'DOC', 'VIDEO', 'LINK'].includes(t)) return t;
+      const u = (url || '').toLowerCase();
+      if (u.endsWith('.pptx') || u.endsWith('.ppt')) return 'PPTX';
+      if (u.endsWith('.docx') || u.endsWith('.doc')) return 'DOCX';
+      return 'PDF';
+    }
+
     function extractDriveId(url) {
       if (!url) return null;
-      const trimmed = url.trim();
-      const m1 = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const m1 = url.trim().match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (m1 && m1[1]) return m1[1];
-      const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const m2 = url.trim().match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (m2 && m2[1]) return m2[1];
       return null;
     }
@@ -673,21 +858,18 @@
     function getFileLinks(rawUrl) {
       const trimmed = (rawUrl || '').trim();
       if (!trimmed) return { viewUrl: '', downloadUrl: '' };
-      const driveId = extractDriveId(trimmed);
-      if (driveId) {
+      const id = extractDriveId(trimmed);
+      if (id) {
         return {
           viewUrl: trimmed,
-          downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`,
         };
       }
-      return {
-        viewUrl: trimmed,
-        downloadUrl: trimmed,
-      };
+      return { viewUrl: trimmed, downloadUrl: trimmed };
     }
 
     // =========================================================================
-    // 6. GOOGLE SHEETS LIVE SYNC (JSONP PRIMARY + CSV FETCH FALLBACK)
+    // 6. LIVE GOOGLE SHEETS SYNC (JSONP + CSV FALLBACK)
     // =========================================================================
     function parseCSV(text) {
       const rows = [];
@@ -698,7 +880,6 @@
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
         const next = text[i + 1];
-
         if (inQuotes) {
           if (ch === '"' && next === '"') {
             field += '"';
@@ -737,97 +918,94 @@
       return rows;
     }
 
-    function mapMatrixToLectures(headerRow, dataRows) {
-      const header = (headerRow || []).map((h) => (h || '').trim());
-
-      const findCol = (keywords, fallbackIdx) => {
-        const idx = header.findIndex((h) => keywords.some((k) => h.includes(k)));
-        return idx !== -1 ? idx : fallbackIdx;
+    function mapSheetRows(headers, rows) {
+      const h = (headers || []).map((x) => (x || '').trim().toLowerCase());
+      const findCol = (keys, fallback) => {
+        const idx = h.findIndex((col) => keys.some((k) => col.includes(k)));
+        return idx !== -1 ? idx : fallback;
       };
 
-      const iSubj = findCol(['المادة', 'مادة'], 0);
-      const iSec = findCol(['القسم', 'قسم'], 1);
-      const iCode = findCol(['الرقم', 'رقم', 'الرمز'], 2);
-      const iTitle = findCol(['العنوان', 'عنوان'], 3);
-      const iLec = findCol(['التدريسي', 'تدريسي', 'الأستاذ'], 4);
-      const iUrl = findCol(['الرابط', 'رابط'], 5);
+      const iSubj = findCol(['المادة', 'مادة', 'subject'], 0);
+      const iSec = findCol(['القسم', 'قسم', 'section'], 1);
+      const iCode = findCol(['الرمز', 'الرقم', 'رقم', 'code'], 2);
+      const iTitle = findCol(['العنوان', 'عنوان', 'title'], 3);
+      const iLec = findCol(['التدريسي', 'تدريسي', 'الأستاذ', 'lecturer'], 4);
+      const iUrl = findCol(['الرابط', 'رابط', 'url', 'link'], 5);
+      const iType = findCol(['النوع', 'نوع', 'type'], -1);
 
-      const results = [];
-      for (let r = 0; r < dataRows.length; r++) {
-        const cols = dataRows[r];
+      const out = [];
+      for (let r = 0; r < rows.length; r++) {
+        const cols = rows[r];
         if (!cols || cols.length === 0) continue;
 
         const title = (cols[iTitle] || '').trim();
         let url = (cols[iUrl] || '').trim();
+        let typeVal = iType !== -1 ? (cols[iType] || '').trim() : '';
 
-        // If sheet includes an extra column (e.g. النوع at index 5 and الرابط at index 6), handle gracefully
+        // Handle case where Type is at col 5 and URL is at col 6
         if (url && !url.startsWith('http') && cols[iUrl + 1] && String(cols[iUrl + 1]).trim().startsWith('http')) {
+          typeVal = url;
           url = String(cols[iUrl + 1]).trim();
         }
 
         if (!title && !url) continue;
 
-        results.push({
+        out.push({
           subject: normalizeSubject(cols[iSubj]),
           section: normalizeSection(cols[iSec]),
-          code: (cols[iCode] || '').trim() || `محاضرة ${results.length + 1}`,
+          code: (cols[iCode] || '').trim() || `محاضرة ${out.length + 1}`,
           title: title || 'محاضرة بدون عنوان',
           lecturer: (cols[iLec] || '').trim(),
+          type: normalizeType(typeVal, url),
           url: url,
         });
       }
-      return results;
+      return out;
     }
 
-    function fetchViaJSONP() {
+    function fetchSheetJSONP() {
       return new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        let settled = false;
+        let done = false;
 
         const cleanup = () => {
           if (script.parentNode) script.parentNode.removeChild(script);
-          try {
-            delete window.__lecturesSheetCb;
-          } catch (e) {
-            window.__lecturesSheetCb = undefined;
-          }
+          try { delete window.__lecturesSheetCallback; } catch (e) { window.__lecturesSheetCallback = undefined; }
         };
 
         const timer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
+          if (!done) {
+            done = true;
             cleanup();
-            reject(new Error('JSONP timeout'));
+            reject(new Error('timeout'));
           }
-        }, 5500);
+        }, 5000);
 
-        window.__lecturesSheetCb = function (response) {
-          if (settled) return;
-          settled = true;
+        window.__lecturesSheetCallback = function (resp) {
+          if (done) return;
+          done = true;
           clearTimeout(timer);
           cleanup();
           try {
-            if (!response || response.status !== 'ok' || !response.table) {
-              return reject(new Error('Invalid JSONP response'));
-            }
-            const headers = (response.table.cols || []).map((c) => c.label || '');
-            const rows = (response.table.rows || []).map((r) =>
+            if (!resp || resp.status !== 'ok' || !resp.table) return reject(new Error('bad_jsonp'));
+            const headers = (resp.table.cols || []).map((c) => c.label || '');
+            const rows = (resp.table.rows || []).map((r) =>
               (r.c || []).map((cell) => (cell && cell.v != null ? String(cell.v) : ''))
             );
-            const lectures = mapMatrixToLectures(headers, rows);
-            if (lectures.length === 0) return reject(new Error('No valid rows'));
-            resolve(lectures);
+            const mapped = mapSheetRows(headers, rows);
+            if (!mapped.length) return reject(new Error('empty_sheet'));
+            resolve(mapped);
           } catch (err) {
             reject(err);
           }
         };
 
         script.onerror = () => {
-          if (!settled) {
-            settled = true;
+          if (!done) {
+            done = true;
             clearTimeout(timer);
             cleanup();
-            reject(new Error('JSONP load error'));
+            reject(new Error('jsonp_error'));
           }
         };
 
@@ -836,99 +1014,91 @@
       });
     }
 
-    function fetchViaCSV() {
+    function fetchSheetCSV() {
       return fetch(`${CSV_URL_BASE}&cb=${Date.now()}`, { cache: 'no-store' })
         .then((res) => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) throw new Error('http_' + res.status);
           return res.text();
         })
         .then((text) => {
           if (!text || text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
-            throw new Error('Private sheet or invalid CSV');
+            throw new Error('restricted');
           }
           const matrix = parseCSV(text);
-          if (matrix.length < 2) throw new Error('Empty CSV');
-          const lectures = mapMatrixToLectures(matrix[0], matrix.slice(1));
-          if (lectures.length === 0) throw new Error('No valid rows');
-          return lectures;
+          if (matrix.length < 2) throw new Error('empty_csv');
+          const mapped = mapSheetRows(matrix[0], matrix.slice(1));
+          if (!mapped.length) throw new Error('empty_rows');
+          return mapped;
         });
     }
 
-    async function syncFromSheet(manual = false) {
+    async function syncFromGoogleSheet(manual = false) {
       state.syncStatus = 'syncing';
-      renderSyncIndicators();
+      renderSyncStatus();
 
       try {
-        const liveRows = await fetchViaJSONP();
-        applyLiveSync(liveRows, manual);
-        return;
-      } catch (jsonpErr) {
+        const liveData = await fetchSheetJSONP();
+        state.lectures = liveData;
+        state.syncStatus = 'live';
+        state.lastSyncTime = new Date();
+        renderAll();
+        if (manual) showToast(`تم التحديث من Google Sheets (${liveData.length} محاضرة)`);
+      } catch (e1) {
         try {
-          const liveRows = await fetchViaCSV();
-          applyLiveSync(liveRows, manual);
-          return;
-        } catch (csvErr) {
+          const liveData = await fetchSheetCSV();
+          state.lectures = liveData;
+          state.syncStatus = 'live';
+          state.lastSyncTime = new Date();
+          renderAll();
+          if (manual) showToast(`تم التحديث من Google Sheets (${liveData.length} محاضرة)`);
+        } catch (e2) {
           state.syncStatus = 'fallback';
-          renderSyncIndicators();
-          if (manual) {
-            showToast('تعذر الاتصال بجدول المحاضرات — يتم عرض النسخة الاحتياطية');
-          }
+          renderSyncStatus();
+          if (manual) showToast('يتم عرض النسخة المدمجة حالياً (الجدول غير مفتوح للمشاركة أو فارغ)');
         }
-      }
-    }
-
-    function applyLiveSync(liveRows, manual) {
-      state.lectures = liveRows;
-      state.syncStatus = 'live';
-      state.lastSyncTime = new Date();
-      renderAll();
-      if (manual) {
-        showToast(`تم التحديث بنجاح (${liveRows.length} محاضرة)`);
       }
     }
 
     // =========================================================================
     // 7. RENDERING
     // =========================================================================
-    function getAvailableSubjects() {
-      const seen = new Set(DEFAULT_SUBJECT_ORDER);
+    function renderSyncStatus() {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+
+      if (state.syncStatus === 'live') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-600 inline-block';
+        const t = state.lastSyncTime
+          ? state.lastSyncTime.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
+          : '';
+        txt.textContent = `متصل بجدول المحاضرات • ${t}`;
+      } else if (state.syncStatus === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 inline-block';
+        txt.textContent = 'جاري المزامنة...';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-neutral-400 inline-block';
+        txt.textContent = `الأرشيف المدمج (${state.lectures.length} محاضرة)`;
+      }
+    }
+
+    function getSubjectsList() {
+      const known = new Set(SUBJECT_ORDER);
       const extras = [];
       state.lectures.forEach((l) => {
-        if (l.subject && !seen.has(l.subject)) {
-          seen.add(l.subject);
+        if (l.subject && !known.has(l.subject)) {
+          known.add(l.subject);
           extras.push(l.subject);
         }
       });
-      return ['الكل', ...DEFAULT_SUBJECT_ORDER, ...extras];
-    }
-
-    function renderSyncIndicators() {
-      const footerEl = document.getElementById('footerSyncStatus');
-      const warnEl = document.getElementById('adminSyncWarning');
-
-      if (state.syncStatus === 'live') {
-        const timeStr = state.lastSyncTime
-          ? state.lastSyncTime.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
-          : '';
-        footerEl.textContent = `متصل بجدول المحاضرات • آخر مزامنة: ${timeStr}`;
-        if (warnEl) warnEl.classList.add('hidden');
-      } else if (state.syncStatus === 'syncing') {
-        footerEl.textContent = 'جاري مزامنة جدول المحاضرات...';
-      } else {
-        footerEl.textContent = `النسخة الاحتياطية (${state.lectures.length} محاضرة)`;
-        if (warnEl) warnEl.classList.remove('hidden');
-      }
+      return ['الكل', ...SUBJECT_ORDER, ...extras];
     }
 
     function renderSubjectTabs() {
-      const container = document.getElementById('subjectTabs');
-      const subjects = getAvailableSubjects();
+      const el = document.getElementById('subjectTabs');
+      const subjects = getSubjectsList();
+      if (!subjects.includes(state.activeSubject)) state.activeSubject = 'الكل';
 
-      if (!subjects.includes(state.activeSubject)) {
-        state.activeSubject = 'الكل';
-      }
-
-      container.innerHTML = subjects
+      el.innerHTML = subjects
         .map((subj) => {
           const count =
             subj === 'الكل'
@@ -941,14 +1111,14 @@
               onclick="selectSubject('${esc(subj)}')"
               class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 text-xs sm:text-sm border-b-2 transition-colors cursor-pointer ${
                 active
-                  ? 'border-indigoAccent text-indigoAccent dark:border-darkInk dark:text-darkInk font-bold'
+                  ? 'border-navy text-navy dark:border-darkInk dark:text-darkInk font-bold'
                   : 'border-transparent text-muted dark:text-darkMuted hover:text-ink dark:hover:text-darkInk font-medium'
               }"
             >
               <span>${esc(subj)}</span>
-              <span class="text-[11px] tabular-nums px-1.5 rounded ${
+              <span class="text-[11px] tabular-nums px-1.5 py-0.5 rounded ${
                 active
-                  ? 'bg-indigoAccent/10 text-indigoAccent dark:bg-neutral-700 dark:text-darkInk'
+                  ? 'bg-navy/10 text-navy dark:bg-neutral-700 dark:text-darkInk'
                   : 'bg-paper dark:bg-darkBg text-muted dark:text-darkMuted'
               }">${count}</span>
             </button>
@@ -957,19 +1127,49 @@
         .join('');
     }
 
-    function getFilteredLectures() {
-      const q = state.searchQuery.trim().toLowerCase();
-      return state.lectures.filter((lec) => {
-        if (state.activeSubject !== 'الكل' && lec.subject !== state.activeSubject) return false;
-        if (q) {
-          const hay = [lec.subject, lec.section, lec.code, lec.title, lec.lecturer].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+    function renderSectionPills() {
+      const el = document.getElementById('sectionPills');
+      const pills = [
+        { id: 'الكل', label: 'الكل' },
+        { id: 'نظري', label: 'نظري' },
+        { id: 'عملي', label: 'عملي' },
+      ];
+      el.innerHTML = pills
+        .map((p) => {
+          const active = state.activeSection === p.id;
+          return `
+            <button
+              type="button"
+              onclick="selectSection('${p.id}')"
+              class="px-3 py-1 rounded text-xs transition-colors cursor-pointer ${
+                active
+                  ? 'bg-navy text-white dark:bg-darkInk dark:text-darkBg font-semibold'
+                  : 'text-muted dark:text-darkMuted hover:text-ink dark:hover:text-darkInk font-medium'
+              }"
+            >
+              ${p.label}
+            </button>
+          `;
+        })
+        .join('');
     }
 
-    function renderSectionTable(items, showSubjectCol) {
+    function getFilteredLectures() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.lectures
+        .map((lec, originalIndex) => ({ ...lec, _idx: originalIndex }))
+        .filter((lec) => {
+          if (state.activeSubject !== 'الكل' && lec.subject !== state.activeSubject) return false;
+          if (state.activeSection !== 'الكل' && lec.section !== state.activeSection) return false;
+          if (q) {
+            const hay = [lec.subject, lec.section, lec.code, lec.title, lec.lecturer, lec.type].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+    }
+
+    function renderTableBlock(items, showSubject) {
       const desktopRows = items
         .map((lec) => {
           const links = getFileLinks(lec.url);
@@ -985,34 +1185,35 @@
                   ${esc(lec.title)}
                 </div>
                 ${
-                  showSubjectCol
-                    ? `<div class="text-[11px] text-indigoAccent dark:text-darkMuted mt-0.5 font-medium">${esc(lec.subject)}</div>`
+                  showSubject
+                    ? `<div class="text-[11px] text-navy dark:text-darkMuted mt-0.5 font-medium">${esc(lec.subject)}</div>`
                     : ''
                 }
               </td>
-              <td class="py-3 px-3 align-top text-xs text-muted dark:text-darkMuted w-52">
+              <td class="py-3 px-3 align-top text-xs text-muted dark:text-darkMuted w-48">
                 ${esc(lec.lecturer || '—')}
               </td>
-              <td class="py-3 pl-4 pr-3 align-top whitespace-nowrap w-36 text-left">
+              <td class="py-3 px-2 align-top whitespace-nowrap w-16">
+                <span class="font-mono text-[11px] font-medium text-muted dark:text-darkMuted border border-hairline dark:border-darkBorder px-1.5 py-0.5 rounded">
+                  ${esc(lec.type || 'PDF')}
+                </span>
+              </td>
+              <td class="py-3 pl-4 pr-3 align-top whitespace-nowrap text-left">
                 <div class="inline-flex items-center gap-1.5">
                   ${
                     links.viewUrl
-                      ? `<a
-                          href="${esc(links.viewUrl)}"
-                          target="_blank"
-                          rel="noopener"
-                          class="px-2.5 py-1 rounded bg-indigoAccent hover:bg-indigoHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-medium transition-colors"
-                        >عرض</a>`
-                      : `<span class="text-xs text-muted">—</span>`
+                      ? `<a href="${esc(links.viewUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-navy hover:bg-navyHover dark:bg-darkInk dark:hover:bg-white text-white dark:text-darkBg text-xs font-medium transition-colors">عرض</a>`
+                      : ''
                   }
                   ${
                     links.downloadUrl
-                      ? `<a
-                          href="${esc(links.downloadUrl)}"
-                          target="_blank"
-                          rel="noopener"
-                          class="px-2.5 py-1 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-ink dark:text-darkInk text-xs font-medium transition-colors"
-                        >تحميل</a>`
+                      ? `<a href="${esc(links.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-hairline dark:border-darkBorder bg-panel dark:bg-darkBg hover:bg-paper dark:hover:bg-neutral-800 text-ink dark:text-darkInk text-xs font-medium transition-colors">تحميل</a>`
+                      : ''
+                  }
+                  ${
+                    state.adminUnlocked
+                      ? `<button type="button" onclick="openLectureModal(${lec._idx})" class="px-2 py-1 rounded border border-hairline dark:border-darkBorder text-xs text-navy dark:text-darkInk hover:bg-paper dark:hover:bg-neutral-800 cursor-pointer">تعديل</button>
+                         <button type="button" onclick="confirmDeleteLecture(${lec._idx})" class="px-2 py-1 rounded border border-hairline dark:border-darkBorder text-xs text-red-700 dark:text-red-400 hover:bg-paper dark:hover:bg-neutral-800 cursor-pointer">حذف</button>`
                       : ''
                   }
                 </div>
@@ -1028,12 +1229,17 @@
           return `
             <div class="p-3.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-medium text-ink dark:text-darkInk bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder px-2 py-0.5 rounded tabular-nums">
-                  ${esc(lec.code)}
-                </span>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[11px] font-medium text-ink dark:text-darkInk bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder px-2 py-0.5 rounded tabular-nums">
+                    ${esc(lec.code)}
+                  </span>
+                  <span class="font-mono text-[11px] text-muted dark:text-darkMuted border border-hairline dark:border-darkBorder px-1.5 py-0.5 rounded">
+                    ${esc(lec.type || 'PDF')}
+                  </span>
+                </div>
                 ${
-                  showSubjectCol
-                    ? `<span class="text-xs font-medium text-indigoAccent dark:text-darkMuted">${esc(lec.subject)}</span>`
+                  showSubject
+                    ? `<span class="text-xs font-medium text-navy dark:text-darkMuted">${esc(lec.subject)}</span>`
                     : ''
                 }
               </div>
@@ -1045,25 +1251,21 @@
                   ${esc(lec.lecturer || '—')}
                 </div>
               </div>
-              <div class="pt-1 flex items-center gap-2">
+              <div class="pt-1 flex flex-wrap items-center gap-2">
                 ${
                   links.viewUrl
-                    ? `<a
-                        href="${esc(links.viewUrl)}"
-                        target="_blank"
-                        rel="noopener"
-                        class="px-3 py-1.5 rounded bg-indigoAccent text-white dark:bg-darkInk dark:text-darkBg text-xs font-medium"
-                      >عرض</a>`
+                    ? `<a href="${esc(links.viewUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-navy text-white dark:bg-darkInk dark:text-darkBg text-xs font-medium">عرض</a>`
                     : ''
                 }
                 ${
                   links.downloadUrl
-                    ? `<a
-                        href="${esc(links.downloadUrl)}"
-                        target="_blank"
-                        rel="noopener"
-                        class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-surface dark:bg-darkBg text-ink dark:text-darkInk text-xs font-medium"
-                      >تحميل</a>`
+                    ? `<a href="${esc(links.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded border border-hairline dark:border-darkBorder bg-panel dark:bg-darkBg text-ink dark:text-darkInk text-xs font-medium">تحميل</a>`
+                    : ''
+                }
+                ${
+                  state.adminUnlocked
+                    ? `<button type="button" onclick="openLectureModal(${lec._idx})" class="px-2.5 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs text-navy dark:text-darkInk cursor-pointer">تعديل</button>
+                       <button type="button" onclick="confirmDeleteLecture(${lec._idx})" class="px-2.5 py-1.5 rounded border border-hairline dark:border-darkBorder text-xs text-red-700 dark:text-red-400 cursor-pointer">حذف</button>`
                     : ''
                 }
               </div>
@@ -1073,14 +1275,15 @@
         .join('');
 
       return `
-        <div class="bg-surface dark:bg-darkCard border border-hairline dark:border-darkBorder rounded overflow-hidden">
+        <div class="bg-panel dark:bg-darkPanel border border-hairline dark:border-darkBorder rounded overflow-hidden">
           <table class="hidden md:table w-full text-right border-collapse">
             <thead>
               <tr class="border-b border-hairline dark:border-darkBorder bg-paper/80 dark:bg-darkBg/60 text-[11px] font-semibold text-muted dark:text-darkMuted">
-                <th class="py-2 pr-4 pl-3 w-28">الرقم</th>
+                <th class="py-2 pr-4 pl-3 w-28">الرمز</th>
                 <th class="py-2 px-3">العنوان</th>
-                <th class="py-2 px-3 w-52">التدريسي</th>
-                <th class="py-2 pl-4 pr-3 w-36 text-left">الملف</th>
+                <th class="py-2 px-3 w-48">التدريسي</th>
+                <th class="py-2 px-2 w-16">النوع</th>
+                <th class="py-2 pl-4 pr-3 text-left">الملف</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-hairline dark:divide-darkBorder">
@@ -1094,18 +1297,18 @@
       `;
     }
 
-    function renderLecturesOutput() {
+    function renderLectures() {
       const container = document.getElementById('lecturesOutput');
       const filtered = getFilteredLectures();
-      const showSubjectCol = state.activeSubject === 'الكل';
+      const showSubject = state.activeSubject === 'الكل';
 
       document.getElementById('visibleCountLabel').textContent = `المعروض: ${filtered.length} محاضرة`;
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-surface dark:bg-darkCard border border-hairline dark:border-darkBorder rounded py-12 px-4 text-center">
+          <div class="bg-panel dark:bg-darkPanel border border-hairline dark:border-darkBorder rounded py-12 px-4 text-center">
             <p class="text-sm font-medium text-ink dark:text-darkInk">لا توجد محاضرات مطابقة للبحث الحالي.</p>
-            <p class="text-xs text-muted dark:text-darkMuted mt-1">جرّب مسح نص البحث أو اختيار مادة أخرى.</p>
+            <p class="text-xs text-muted dark:text-darkMuted mt-1">جرّب تغيير الفلتر أو مسح نص البحث.</p>
           </div>
         `;
         return;
@@ -1113,53 +1316,61 @@
 
       const theory = filtered.filter((l) => l.section === 'نظري');
       const practical = filtered.filter((l) => l.section === 'عملي');
-      const sections = [];
+      const blocks = [];
 
       if (theory.length > 0) {
-        sections.push(`
+        blocks.push(`
           <section>
             <div class="flex items-center justify-between mb-2">
               <h2 class="text-xs sm:text-sm font-bold text-ink dark:text-darkInk">القسم النظري</h2>
               <span class="text-xs text-muted dark:text-darkMuted tabular-nums">${theory.length} محاضرة</span>
             </div>
-            ${renderSectionTable(theory, showSubjectCol)}
+            ${renderTableBlock(theory, showSubject)}
           </section>
         `);
       }
 
       if (practical.length > 0) {
-        sections.push(`
+        blocks.push(`
           <section>
             <div class="flex items-center justify-between mb-2">
               <h2 class="text-xs sm:text-sm font-bold text-ink dark:text-darkInk">القسم العملي</h2>
               <span class="text-xs text-muted dark:text-darkMuted tabular-nums">${practical.length} محاضرة</span>
             </div>
-            ${renderSectionTable(practical, showSubjectCol)}
+            ${renderTableBlock(practical, showSubject)}
           </section>
         `);
       }
 
-      container.innerHTML = sections.join('');
+      container.innerHTML = blocks.join('');
     }
 
     function renderAll() {
-      renderSyncIndicators();
+      renderSyncStatus();
       renderSubjectTabs();
-      renderLecturesOutput();
+      renderSectionPills();
+      renderLectures();
     }
 
     // =========================================================================
-    // 8. USER INTERACTIONS & ADMIN MODE
+    // 8. INTERACTIONS & ADMIN AUTHENTICATION
     // =========================================================================
     function selectSubject(subj) {
       state.activeSubject = subj;
+      state.activeSection = 'الكل';
       renderAll();
+    }
+
+    function selectSection(sec) {
+      state.activeSection = sec;
+      renderSectionPills();
+      renderLectures();
     }
 
     function handleSearch(val) {
       state.searchQuery = val;
       document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim().length === 0);
-      renderLecturesOutput();
+      renderLectures();
     }
 
     function clearSearch() {
@@ -1172,20 +1383,38 @@
         document.getElementById('adminBar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return;
       }
-      document.getElementById('pinInput').value = '';
+      const input = document.getElementById('pinInput');
+      input.value = '';
+      input.type = 'password';
+      document.getElementById('togglePinVisBtn').textContent = 'إظهار';
       document.getElementById('pinError').classList.add('hidden');
       document.getElementById('pinModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('pinInput').focus(), 40);
+      setTimeout(() => input.focus(), 50);
     }
 
-    function verifyPin(e) {
-      e.preventDefault();
-      const entered = document.getElementById('pinInput').value.trim();
-      if (sha256(entered) === state.activePinHash) {
+    function togglePinVisibility() {
+      const input = document.getElementById('pinInput');
+      const btn = document.getElementById('togglePinVisBtn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'إخفاء';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'إظهار';
+      }
+      input.focus();
+    }
+
+    function verifyPin(event) {
+      event.preventDefault();
+      const normalized = normalizePin(document.getElementById('pinInput').value);
+      const enteredHash = sha256Hex(normalized);
+
+      if (enteredHash === state.activePinHash) {
         state.adminUnlocked = true;
         closeModal('pinModal');
         document.getElementById('adminBar').classList.remove('hidden');
-        renderSyncIndicators();
+        renderLectures();
         showToast('تم تفعيل وضع الإدارة');
       } else {
         document.getElementById('pinError').classList.remove('hidden');
@@ -1196,6 +1425,7 @@
     function lockAdminMode() {
       state.adminUnlocked = false;
       document.getElementById('adminBar').classList.add('hidden');
+      renderLectures();
       showToast('تم إغلاق وضع الإدارة');
     }
 
@@ -1204,13 +1434,13 @@
       document.getElementById('confirmPinInput').value = '';
       document.getElementById('changePinError').classList.add('hidden');
       document.getElementById('changePinModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('newPinInput').focus(), 40);
+      setTimeout(() => document.getElementById('newPinInput').focus(), 50);
     }
 
-    function saveNewPin(e) {
-      e.preventDefault();
-      const p1 = document.getElementById('newPinInput').value.trim();
-      const p2 = document.getElementById('confirmPinInput').value.trim();
+    function saveNewPin(event) {
+      event.preventDefault();
+      const p1 = normalizePin(document.getElementById('newPinInput').value);
+      const p2 = normalizePin(document.getElementById('confirmPinInput').value);
       const errEl = document.getElementById('changePinError');
 
       if (p1.length < 4) {
@@ -1224,21 +1454,94 @@
         return;
       }
 
-      const newHash = sha256(p1);
+      const newHash = sha256Hex(p1);
       state.activePinHash = newHash;
       try {
         localStorage.setItem(PIN_STORAGE_KEY, newHash);
-      } catch (err) {}
+      } catch (e) {}
 
       closeModal('changePinModal');
-      showToast('تم حفظ الرمز الجديد — اضغط "تصدير نسخة محدثة (HTML)" لتطبيقه على الملف');
+      showToast('تم تغيير الرمز السري — اضغط "تصدير نسخة محدثة" لتثبيته في الملف');
+    }
+
+    // =========================================================================
+    // 9. ADMIN CRUD (ADD / EDIT / DELETE) & EXPORT HTML
+    // =========================================================================
+    function openLectureModal(index = -1) {
+      document.getElementById('lectureForm').reset();
+      document.getElementById('editIndexInput').value = String(index);
+
+      if (index >= 0 && state.lectures[index]) {
+        const lec = state.lectures[index];
+        document.getElementById('lectureModalTitle').textContent = 'تعديل المحاضرة';
+        document.getElementById('lecSubject').value = lec.subject || 'الأحياء';
+        document.getElementById('lecSection').value = lec.section || 'نظري';
+        document.getElementById('lecCode').value = lec.code || '';
+        document.getElementById('lecType').value = lec.type || 'PDF';
+        document.getElementById('lecTitle').value = lec.title || '';
+        document.getElementById('lecLecturer').value = lec.lecturer || '';
+        document.getElementById('lecUrl').value = lec.url || '';
+      } else {
+        document.getElementById('lectureModalTitle').textContent = 'إضافة محاضرة جديدة';
+        if (state.activeSubject !== 'الكل') {
+          document.getElementById('lecSubject').value = state.activeSubject;
+        }
+        if (state.activeSection !== 'الكل') {
+          document.getElementById('lecSection').value = state.activeSection;
+        }
+      }
+
+      document.getElementById('lectureModal').classList.remove('hidden');
+    }
+
+    function saveLecture(event) {
+      event.preventDefault();
+      const idx = parseInt(document.getElementById('editIndexInput').value, 10);
+      const item = {
+        subject: document.getElementById('lecSubject').value,
+        section: document.getElementById('lecSection').value,
+        code: document.getElementById('lecCode').value.trim(),
+        type: document.getElementById('lecType').value,
+        title: document.getElementById('lecTitle').value.trim(),
+        lecturer: document.getElementById('lecLecturer').value.trim(),
+        url: document.getElementById('lecUrl').value.trim(),
+      };
+
+      if (idx >= 0 && idx < state.lectures.length) {
+        state.lectures[idx] = item;
+        showToast('تم تحديث المحاضرة بنجاح');
+      } else {
+        state.lectures.push(item);
+        showToast('تمت إضافة المحاضرة بنجاح');
+      }
+
+      closeModal('lectureModal');
+      renderAll();
+    }
+
+    function confirmDeleteLecture(index) {
+      const lec = state.lectures[index];
+      if (!lec) return;
+      state.pendingDeleteIndex = index;
+      document.getElementById('deleteModalMessage').textContent = `هل أنت متأكد من حذف المحاضرة "${lec.title}"؟`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function executeDeleteLecture() {
+      const idx = state.pendingDeleteIndex;
+      if (idx >= 0 && idx < state.lectures.length) {
+        state.lectures.splice(idx, 1);
+        renderAll();
+        showToast('تم حذف المحاضرة');
+      }
+      state.pendingDeleteIndex = -1;
+      closeModal('deleteModal');
     }
 
     function exportUpdatedHTML() {
       try {
         const cloned = document.documentElement.cloneNode(true);
-        // Reset transient UI states for clean student export
-        ['adminBar', 'pinModal', 'changePinModal', 'clearSearchBtn', 'toastBox', 'adminSyncWarning'].forEach((id) => {
+        ['adminBar', 'pinModal', 'changePinModal', 'lectureModal', 'deleteModal', 'clearSearchBtn', 'toastBox'].forEach((id) => {
           const el = cloned.querySelector('#' + id);
           if (el) el.classList.add('hidden');
         });
@@ -1246,13 +1549,27 @@
         if (searchEl) searchEl.setAttribute('value', '');
 
         let html = '<!DOCTYPE html>\n' + cloned.outerHTML;
-        const startM = '/*__PIN_HASH_START__*/';
-        const endM = '/*__PIN_HASH_END__*/';
-        const sIdx = html.indexOf(startM);
-        const eIdx = html.indexOf(endM);
 
-        if (sIdx !== -1 && eIdx !== -1) {
-          html = html.slice(0, sIdx + startM.length) + JSON.stringify(state.activePinHash) + html.slice(eIdx);
+        // Bake updated PIN hash
+        const pinStart = '/*__PIN_HASH_START__*/';
+        const pinEnd = '/*__PIN_HASH_END__*/';
+        const ps = html.indexOf(pinStart);
+        const pe = html.indexOf(pinEnd);
+        if (ps !== -1 && pe !== -1) {
+          html = html.slice(0, ps + pinStart.length) + JSON.stringify(state.activePinHash) + html.slice(pe);
+        }
+
+        // Bake updated lectures list
+        const lecStart = '/*__LECTURES_START__*/';
+        const lecEnd = '/*__LECTURES_END__*/';
+        const ls = html.indexOf(lecStart);
+        const le = html.indexOf(lecEnd);
+        if (ls !== -1 && le !== -1) {
+          const cleanLectures = state.lectures.map(({ subject, section, code, title, lecturer, type, url }) => ({
+            subject, section, code, title, lecturer, type, url,
+          }));
+          const serialized = JSON.stringify(cleanLectures, null, 2).replace(/<\/script>/gi, '<\\/script>');
+          html = html.slice(0, ls + lecStart.length) + serialized + html.slice(le);
         }
 
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -1283,7 +1600,7 @@
     }
 
     // =========================================================================
-    // 9. THEME & INITIALIZATION
+    // 10. THEME & INITIALIZATION
     // =========================================================================
     function initTheme() {
       try {
@@ -1310,13 +1627,13 @@
     function loadSavedPinHash() {
       try {
         const saved = localStorage.getItem(PIN_STORAGE_KEY);
-        if (saved && saved.length === 64) {
-          state.activePinHash = saved;
+        if (saved && /^[0-9a-f]{64}$/i.test(saved)) {
+          state.activePinHash = saved.toLowerCase();
         }
       } catch (e) {}
     }
 
-    ['pinModal', 'changePinModal'].forEach((id) => {
+    ['pinModal', 'changePinModal', 'lectureModal', 'deleteModal'].forEach((id) => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -1326,7 +1643,7 @@
       initTheme();
       loadSavedPinHash();
       renderAll();
-      syncFromSheet(false);
+      syncFromGoogleSheet(false);
     });
   </script>
 </body>
